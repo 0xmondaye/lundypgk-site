@@ -595,19 +595,27 @@
     .exp-ring, .exp-logo-slide, .exp-slide { transition: none; }
   }
 
+  /* ---------- Experience: sticky section title (desktop + mobile) ---------- */
+  /* dissolve the header's wrap so the title can stick across the whole section */
+  #experience > .wrap:not(.exp-list-wrap) { display: contents; }
+  #experience .exp-header {
+    position: sticky; top: 64px; z-index: 20;
+    background: var(--bg);
+    padding-top: 14px; padding-bottom: 14px;
+    padding-inline: max(var(--gutter), calc((100% - var(--maxw)) / 2));
+  }
+  #experience .exp-header::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+    height: 1px; background: var(--line);
+  }
+  #experience .exp-header .exp-title { margin: 6px 0 0; font-size: clamp(1.6rem, 3vw, 2.1rem); }
+  /* keep the pinned dial clear of the sticky title on desktop */
+  .exp-enhanced .exp-sticky { padding-top: 96px; box-sizing: border-box; }
+  .exp-enhanced .exp-sticky .exp-stage { transform: none; }
+
   /* ---------- Mobile Experience: sticky title + cascade-stack cards ---------- */
   @media (max-width: 720px) {
-    /* dissolve the header's wrap so the title can stick across the whole section */
-    #experience > .wrap:not(.exp-list-wrap) { display: contents; }
-    #experience .exp-header {
-      position: sticky; top: 64px; z-index: 10;
-      margin: 0; padding: 12px var(--gutter) 11px;
-      background: var(--bg);
-    }
-    #experience .exp-header::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 0;
-      height: 1px; background: var(--line);
-    }
+    #experience .exp-header { padding-top: 12px; padding-bottom: 11px; }
     #experience .exp-header .slate { font-size: 12px; }
     #experience .exp-header .exp-title { margin: 6px 0 0; font-size: 1.8rem; }
 
@@ -732,7 +740,7 @@
 
 <header class="site" id="siteHeader">
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Lundy Pang, home">Lundy Pang<span class="dim"> · SG</span></a>
+    <a class="brand" href="#top" aria-label="Lundy Pang, home">Lundy Pang</a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#ventures">Ventures</a>
       <a href="#experience" data-opt>Experience</a>
