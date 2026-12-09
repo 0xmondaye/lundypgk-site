@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proto 2 — Particle field · Lundy Pang</title>
+<style>
+  :root { --ink:#0a0a0a; --ink-3:#5a5a5a; --ink-4:#8a8a8a; --bg:#ffffff; }
+  * { margin:0; box-sizing:border-box; }
+  html,body { height:100%; }
+  body { background:var(--bg); color:var(--ink); font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow:hidden; }
+  #c { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:0; }
+  .wrap { position:relative; z-index:1; height:100%; display:flex; flex-direction:column; justify-content:center; padding:0 clamp(20px,7vw,120px); pointer-events:none; }
+  .eyebrow { font-size:13px; letter-spacing:.04em; color:var(--ink-4); font-weight:500; display:flex; align-items:center; gap:9px; margin-bottom:22px; }
+  .eyebrow i { width:11px; height:11px; background:var(--ink); border-radius:2px; display:inline-block; }
+  h1 { font-size:clamp(2rem,6vw,4.6rem); letter-spacing:-.04em; font-weight:600; line-height:1.02; max-width:16ch; }
+  p { margin-top:22px; font-size:clamp(1rem,1.5vw,1.25rem); color:var(--ink-3); max-width:46ch; line-height:1.5; }
+  .tag { position:fixed; top:20px; left:clamp(20px,7vw,120px); z-index:2; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-4); }
+  .back { position:fixed; top:20px; right:clamp(20px,7vw,120px); z-index:2; font-size:13px; color:var(--ink); text-decoration:none; pointer-events:auto; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="tag">Proto 2 · Particle field</div>
+<a class="back" href="./">← all 4</a>
+<div class="wrap">
+  <p class="eyebrow"><i></i>Builder · Singapore</p>
+  <h1>I build infrastructure — and the consumer products on top.</h1>
+  <p>A soft field of points drifting in depth, parallaxing to the cursor. Calm, atmospheric.</p>
+</div>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+<script type="module">
+import * as THREE from 'three';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dark = false;
+const ink = dark ? 0xf4f4f4 : 0x0a0a0a;
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(55, innerWidth/innerHeight, 0.1, 100);
+cam.position.z = 6;
+const N = 1400, pos = new Float32Array(N*3);
+for(let i=0;i<N;i++){ pos[i*3]=(Math.random()-0.5)*18; pos[i*3+1]=(Math.random()-0.5)*12; pos[i*3+2]=(Math.random()-0.5)*10; }
+const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos,3));
+const m = new THREE.PointsMaterial({ color:ink, size:0.028, transparent:true, opacity:0.45, sizeAttenuation:true });
+const field = new THREE.Points(g,m); scene.add(field);
+let mx=0,my=0;
+addEventListener('pointermove', e=>{ mx=(e.clientX/innerWidth-0.5); my=(e.clientY/innerHeight-0.5); });
+function resize(){ renderer.setSize(innerWidth,innerHeight,false); cam.aspect=innerWidth/innerHeight; cam.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+function frame(t){
+  field.rotation.y = t*0.00004;
+  cam.position.x += (mx*1.2 - cam.position.x)*0.04;
+  cam.position.y += (-my*0.8 - cam.position.y)*0.04;
+  cam.lookAt(0,0,0);
+  renderer.render(scene,cam);
+  if(!reduce) requestAnimationFrame(frame);
+}
+if(reduce){ renderer.render(scene,cam); } else requestAnimationFrame(frame);
+</script>
+</body>
+</html>
