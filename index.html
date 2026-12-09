@@ -482,7 +482,7 @@
   }
 
   /* ---------- Experience dial (pinned scroll-wheel enhancement) ---------- */
-  .exp-header { padding-top: clamp(40px, 7vh, 72px); padding-bottom: 28px; }
+  .exp-header { padding-top: clamp(18px, 3vh, 40px); padding-bottom: 8px; }
   .slate { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; letter-spacing: 0.04em; color: var(--ink-4); font-weight: 500; }
   .slate-ico { width: 11px; height: 11px; background: var(--ink); border-radius: 2px; display: inline-block; flex: none; }
   .exp-title { margin: 14px 0 0; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.035em; font-weight: 600; line-height: 1; }
@@ -499,6 +499,14 @@
   .exp-arc { transition: stroke-width 300ms var(--ease-out); }
   .exp-arc.flash { animation: arcflash 320ms var(--ease-out); }
   @keyframes arcflash { 0% { stroke-width: 6; opacity: 1; } 100% { stroke-width: 3; opacity: 1; } }
+  /* Anselm-style ring that collapses into the centre before the entry changes */
+  .exp-converge { transform-origin: 0px 0px; transform-box: view-box; opacity: 0; pointer-events: none; }
+  .exp-converge.fire { animation: converge 520ms var(--ease-out); }
+  @keyframes converge {
+    0% { transform: scale(1); opacity: 0.5; }
+    60% { opacity: 0.22; }
+    100% { transform: scale(0.04); opacity: 0; }
+  }
   .exp-ring { position: absolute; inset: 0; }
   .exp-ring svg { width: 100%; height: 100%; display: block; overflow: visible; }
   .ring-rot { transition: transform 700ms var(--ease-out); transform-box: view-box; transform-origin: 0 0; will-change: transform; }
@@ -506,10 +514,10 @@
   .exp-logo-slide {
     position: absolute; width: 48%; height: 48%;
     display: flex; align-items: center; justify-content: center;
-    opacity: 0; transform: scale(0.95);
-    transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
+    opacity: 0; transform: scale(0.55);
+    transition: opacity 420ms var(--ease-out), transform 480ms var(--ease-out);
   }
-  .exp-logo-slide.active { opacity: 1; transform: none; }
+  .exp-logo-slide.active { opacity: 1; transform: none; transition-delay: 150ms; }
   .exp-logo-slide svg { height: 70px; width: auto; max-width: 70%; fill: currentColor; }
   .exp-logo-slide svg.truly-svg { height: auto; width: auto; max-width: 84%; max-height: 42px; }
   .exp-logo-slide img.sym-img { height: auto; width: auto; max-width: 76%; max-height: 58px; display: block; }
@@ -1126,6 +1134,13 @@
       ptr.setAttribute('points', '0,-244 -9,-260 9,-260'); ptr.setAttribute('fill', '#0a0a0a');
       svg.appendChild(ptr);
 
+      // Converge ring: collapses toward the centre on each change (fired in pulse()).
+      var converge = document.createElementNS(ns, 'circle');
+      converge.setAttribute('cx', '0'); converge.setAttribute('cy', '0'); converge.setAttribute('r', '214');
+      converge.setAttribute('fill', 'none'); converge.setAttribute('stroke', '#0a0a0a'); converge.setAttribute('stroke-width', '1.5');
+      converge.setAttribute('class', 'exp-converge');
+      svg.appendChild(converge);
+
       ring.appendChild(svg);
 
       // Ring date labels (HTML overlay, upright): placed near the major ticks, active lands at top.
@@ -1143,11 +1158,11 @@
       var current = -1, flashTimer = null;
       function pulse() { // brief monochrome "click into place" emphasis
         if (reduce) return;
-        dial.classList.remove('land'); arc.classList.remove('flash');
+        dial.classList.remove('land'); arc.classList.remove('flash'); converge.classList.remove('fire');
         void dial.offsetWidth; // restart animation
-        dial.classList.add('land'); arc.classList.add('flash');
+        dial.classList.add('land'); arc.classList.add('flash'); converge.classList.add('fire');
         clearTimeout(flashTimer);
-        flashTimer = setTimeout(function () { dial.classList.remove('land'); arc.classList.remove('flash'); }, 360);
+        flashTimer = setTimeout(function () { dial.classList.remove('land'); arc.classList.remove('flash'); converge.classList.remove('fire'); }, 540);
       }
       function setActive(idx) {
         if (idx === current) return;
