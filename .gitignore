@@ -1,3 +1,4 @@
 logos/
 *.log
 .DS_Store
+_proto/
