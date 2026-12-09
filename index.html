@@ -489,7 +489,7 @@
 
   .exp-pin { display: none; position: relative; }
   .exp-sticky { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; }
-  .exp-sticky .exp-stage { transform: translateY(-7vh); } /* pull the dial up toward the header */
+  .exp-sticky .exp-stage { transform: translateY(-15vh); } /* pull the dial up toward the header */
   .exp-stage {
     display: grid; grid-template-columns: 0.9fr 1.1fr;
     gap: clamp(32px, 6vw, 80px); align-items: center; width: 100%;
@@ -1181,7 +1181,7 @@
         if (!first) pulse(); // emphasize each landing, not the initial render
       }
 
-      function sizeTrack() { pin.style.height = ((N - 1) * 34 + 100) + 'vh'; } // ~34vh of scroll per entry
+      function sizeTrack() { pin.style.height = ((N - 1) * 26 + 72) + 'vh'; } // ~26vh of scroll per entry
       sizeTrack();
       pin.removeAttribute('aria-hidden');
       section.classList.add('exp-enhanced');
