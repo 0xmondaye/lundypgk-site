@@ -595,6 +595,46 @@
     .exp-ring, .exp-logo-slide, .exp-slide { transition: none; }
   }
 
+  /* ---------- Mobile Experience: sticky title + cascade-stack cards ---------- */
+  @media (max-width: 720px) {
+    /* dissolve the header's wrap so the title can stick across the whole section */
+    #experience > .wrap:not(.exp-list-wrap) { display: contents; }
+    #experience .exp-header {
+      position: sticky; top: 64px; z-index: 10;
+      margin: 0; padding: 12px var(--gutter) 11px;
+      background: var(--bg);
+    }
+    #experience .exp-header::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+      height: 1px; background: var(--line);
+    }
+    #experience .exp-header .slate { font-size: 12px; }
+    #experience .exp-header .exp-title { margin: 6px 0 0; font-size: 1.8rem; }
+
+    /* the list becomes a stack of cascading cards */
+    #experience .timeline { position: static; padding: 14px 0 0; }
+    #experience .tl-rail, #experience .tl-rail-fill, #experience .tl-node { display: none; }
+    #experience .tl-item {
+      position: sticky;
+      display: flex; flex-direction: column; gap: 10px;
+      grid-template-columns: none;
+      padding: 20px;
+      margin: 0 0 48vh;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: 20px;
+      box-shadow: 0 12px 34px rgba(0,0,0,.10);
+    }
+    #experience .tl-item:last-child { margin-bottom: clamp(40px, 10vh, 96px); }
+    #experience .tl-date { order: 0; flex-direction: row; align-items: baseline; gap: 7px; padding: 0; }
+    #experience .tl-item:nth-of-type(1) { top: 156px; z-index: 1; }
+    #experience .tl-item:nth-of-type(2) { top: 168px; z-index: 2; }
+    #experience .tl-item:nth-of-type(3) { top: 180px; z-index: 3; }
+    #experience .tl-item:nth-of-type(4) { top: 192px; z-index: 4; }
+    #experience .tl-item:nth-of-type(5) { top: 204px; z-index: 5; }
+    #experience .tl-item:nth-of-type(6) { top: 216px; z-index: 6; }
+  }
+
   /* ---------- Contact ---------- */
   .contact {
     padding-top: clamp(72px, 13vh, 128px);
