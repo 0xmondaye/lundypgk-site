@@ -363,7 +363,7 @@
 
   /* ---------- Building (teaser) ---------- */
   .building {
-    padding: 4px 0 8px;
+    padding: clamp(40px, 7vh, 84px) 0;
     display: flex;
     align-items: baseline;
     gap: 16px;
@@ -568,7 +568,7 @@
   .exp-step { width: 7px; height: 7px; border-radius: 50%; background: transparent; border: 1px solid var(--line-strong); transition: background 0.4s var(--ease-out), border-color 0.4s var(--ease-out); }
   .exp-step.on { background: var(--ink); border-color: var(--ink); }
 
-  .exp-enhanced .exp-pin { display: block; margin-bottom: -24vh; } /* close the gap left below the pulled-up dial */
+  .exp-enhanced .exp-pin { display: block; } /* header stays sticky through the pin, then releases when the wheel ends */
   .exp-enhanced .exp-list-wrap { display: none; }
 
   /* ---------- Timeline (fallback list): mobile + reduced motion ---------- */
@@ -610,8 +610,13 @@
   }
   #experience .exp-header .exp-title { margin: 6px 0 0; font-size: clamp(1.6rem, 3vw, 2.1rem); }
   /* keep the pinned dial clear of the sticky title on desktop */
-  .exp-enhanced .exp-sticky { padding-top: 96px; box-sizing: border-box; }
-  .exp-enhanced .exp-sticky .exp-stage { transform: none; }
+  /* desktop: the title rides inside the pinned block, so it sticks and releases with the wheel */
+  .exp-pin-title { display: none; }
+  .exp-enhanced .exp-header { display: none; }
+  .exp-enhanced .exp-sticky { flex-direction: column; align-items: stretch; justify-content: flex-start; padding-top: 80px; box-sizing: border-box; }
+  .exp-enhanced .exp-pin-title { display: block; margin: 0; }
+  .exp-enhanced .exp-pin-title .exp-title { margin: 7px 0 0; font-size: clamp(1.7rem, 3vw, 2.2rem); }
+  .exp-enhanced .exp-sticky .exp-stage { transform: none; margin-top: clamp(8px, 2vh, 26px); }
 
   /* ---------- Mobile Experience: sticky title + cascade-stack cards ---------- */
   @media (max-width: 720px) {
@@ -840,8 +845,6 @@
     </div>
   </section>
 
-  <hr class="rule">
-
   <!-- EXPERIENCE -->
   <section id="experience" aria-labelledby="exp-title">
     <div class="wrap">
@@ -864,6 +867,10 @@
     <!-- Pinned scroll-wheel dial (desktop fine-pointer enhancement; built from the list below) -->
     <div class="exp-pin" id="expPin" aria-hidden="true">
       <div class="exp-sticky">
+        <div class="wrap exp-pin-title" aria-hidden="true">
+          <span class="slate"><span class="slate-ico" aria-hidden="true"></span>Day jobs</span>
+          <h2 class="exp-title">Experience</h2>
+        </div>
         <div class="wrap exp-stage">
           <div class="exp-dial">
             <div class="exp-ring" id="expRing"></div>
