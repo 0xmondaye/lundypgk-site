@@ -489,6 +489,7 @@
 
   .exp-pin { display: none; position: relative; }
   .exp-sticky { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; }
+  .exp-sticky .exp-stage { transform: translateY(-7vh); } /* pull the dial up toward the header */
   .exp-stage {
     display: grid; grid-template-columns: 0.9fr 1.1fr;
     gap: clamp(32px, 6vw, 80px); align-items: center; width: 100%;
@@ -792,7 +793,7 @@
   <section id="experience" aria-labelledby="exp-title">
     <div class="wrap">
       <div class="exp-header">
-        <span class="slate"><span class="slate-ico" aria-hidden="true"></span>where I've worked</span>
+        <span class="slate"><span class="slate-ico" aria-hidden="true"></span>Day jobs</span>
         <h2 class="exp-title" id="exp-title">Experience</h2>
       </div>
     </div>
