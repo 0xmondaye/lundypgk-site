@@ -483,6 +483,7 @@
 
   /* ---------- Experience dial (pinned scroll-wheel enhancement) ---------- */
   .exp-header { padding-top: clamp(18px, 3vh, 40px); padding-bottom: 8px; }
+  .ventures-head { padding-top: clamp(48px, 9vh, 90px); padding-bottom: clamp(24px, 4vh, 40px); }
   .slate { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; letter-spacing: 0.04em; color: var(--ink-4); font-weight: 500; }
   .slate-ico { width: 11px; height: 11px; background: var(--ink); border-radius: 2px; display: inline-block; flex: none; }
   .exp-title { margin: 14px 0 0; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.035em; font-weight: 600; line-height: 1; }
@@ -720,9 +721,9 @@
   <!-- VENTURES -->
   <section id="ventures" aria-labelledby="ventures-label">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-label" id="ventures-label">Ventures</span>
-        <span class="sec-note">Founded · 2023 — now</span>
+      <div class="exp-header ventures-head">
+        <span class="slate"><span class="slate-ico" aria-hidden="true"></span>Things I own</span>
+        <h2 class="exp-title" id="ventures-label">Ventures</h2>
       </div>
 
       <div class="work-list">
