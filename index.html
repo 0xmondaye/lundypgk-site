@@ -1202,74 +1202,52 @@
       update();
     })();
 
-    // ---- Scroll-driven background canvas (monochrome, very low contrast) ----
-    // Degrades to a clean static white page: canvas only draws when enabled.
-    if (reduce || !fine) return;
-
-    var canvas = document.getElementById('bg');
-    var ctx = canvas.getContext('2d');
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var W = 0, H = 0;
-    var scrollY = window.scrollY;
-    var targetScroll = scrollY;
-
-    function resize() {
-      W = window.innerWidth; H = window.innerHeight;
-      canvas.width = W * dpr; canvas.height = H * dpr;
-      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resize();
-    window.addEventListener('resize', resize);
-    window.addEventListener('scroll', function () { targetScroll = window.scrollY; }, { passive: true });
-
-    var cols, rows, spacing = 64;
-    function layout() {
-      cols = Math.ceil(W / spacing) + 2;
-      rows = Math.ceil(H / spacing) + 2;
-    }
-    layout();
-    window.addEventListener('resize', layout);
-
-    var t = 0;
-    function frame() {
-      scrollY += (targetScroll - scrollY) * 0.08;
-      t += 0.0016;
-
-      ctx.clearRect(0, 0, W, H);
-
-      // faint drifting gradient wash, tied to scroll
-      var shift = (scrollY * 0.04) % H;
-      var g = ctx.createLinearGradient(0, -shift, W, H - shift);
-      g.addColorStop(0, 'rgba(0,0,0,0.000)');
-      g.addColorStop(0.5, 'rgba(0,0,0,0.012)');
-      g.addColorStop(1, 'rgba(0,0,0,0.000)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, W, H);
-
-      // dot grid, parallax with scroll + gentle breathing
-      var off = (scrollY * 0.12) % spacing;
-      for (var i = 0; i < cols; i++) {
-        for (var j = 0; j < rows; j++) {
-          var x = i * spacing - spacing + (Math.sin(t + j * 0.5) * 3);
-          var y = j * spacing - spacing - off + (Math.cos(t + i * 0.4) * 3);
-          var d = 0.9 + 0.5 * Math.sin(t * 2 + i * 0.6 + j * 0.9);
-          var a = 0.02 + 0.03 * (0.5 + 0.5 * Math.sin(t + i * 0.3 - j * 0.3));
-          ctx.beginPath();
-          ctx.arc(x, y, Math.max(0.3, d), 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(0,0,0,' + a.toFixed(3) + ')';
-          ctx.fill();
-        }
-      }
-
-      requestAnimationFrame(frame);
-    }
-
-    requestAnimationFrame(function () {
-      canvas.classList.add('on');
-      requestAnimationFrame(frame);
-    });
   })();
+</script>
+
+<!-- Ambient particle field background (three.js). Degrades to a clean white page if WebGL/CDN unavailable. -->
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+<script type="module">
+import * as THREE from 'three';
+(function () {
+  var canvas = document.getElementById('bg');
+  if (!canvas) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  var scene = new THREE.Scene();
+  var cam = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 100);
+  cam.position.z = 6;
+  var N = 1200, pos = new Float32Array(N * 3);
+  for (var i = 0; i < N; i++) { pos[i*3] = (Math.random()-0.5)*18; pos[i*3+1] = (Math.random()-0.5)*12; pos[i*3+2] = (Math.random()-0.5)*10; }
+  var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  var m = new THREE.PointsMaterial({ color: 0x0a0a0a, size: 0.028, transparent: true, opacity: 0.5, sizeAttenuation: true });
+  var field = new THREE.Points(g, m); scene.add(field);
+  var mx = 0, my = 0;
+  addEventListener('pointermove', function (e) { mx = (e.clientX/innerWidth - 0.5); my = (e.clientY/innerHeight - 0.5); }, { passive: true });
+  function resize() { renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth/innerHeight; cam.updateProjectionMatrix(); }
+  addEventListener('resize', resize); resize();
+  // Full strength in the hero, fades to a faint ambient wash past the first screen.
+  function scrollOpacity() { var k = Math.max(0, Math.min(1, window.scrollY / (innerHeight * 0.9))); return 0.5 - k * 0.38; }
+  canvas.style.transition = 'opacity 600ms ease'; canvas.classList.add('on'); canvas.style.opacity = '0';
+  function render(t) {
+    field.rotation.y = t * 0.00004;
+    cam.position.x += (mx * 1.2 - cam.position.x) * 0.04;
+    cam.position.y += (-my * 0.8 - cam.position.y) * 0.04;
+    cam.lookAt(0, 0, 0);
+    renderer.render(scene, cam);
+    requestAnimationFrame(render);
+  }
+  if (reduce) {
+    canvas.style.opacity = '0.18'; renderer.render(scene, cam);
+  } else {
+    requestAnimationFrame(render);
+    // fade in, then drive opacity by scroll (transition off so it tracks smoothly)
+    setTimeout(function () { canvas.style.opacity = scrollOpacity().toFixed(3); }, 60);
+    setTimeout(function () { canvas.style.transition = 'none'; }, 700);
+    addEventListener('scroll', function () { canvas.style.opacity = scrollOpacity().toFixed(3); }, { passive: true });
+  }
+})();
 </script>
 
 </body>
