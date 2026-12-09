@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consulting — Lundy Pang</title>
+<meta name="description" content="Lundy Pang, independent builder in Singapore. Consulting on crypto and consumer products: 0-to-1 product, on-chain and smart contracts, data science and ML, trading systems and reliability.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Consulting — Lundy Pang">
+<meta property="og:description" content="Independent builder. I take an idea to a live, on-chain product and keep it reliable.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #0a0a0a;
+    --ink-2: #333333;
+    --ink-3: #6b6b6b;
+    --ink-4: #999999;
+    --line: #e6e6e6;
+    --line-strong: #d4d4d4;
+    --surface: #fafafa;
+
+    --font: -apple-system, "SF Pro Display", "SF Pro Text", "Inter", system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --gutter: clamp(16px, 5vw, 64px);
+    --maxw: 1080px;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--ink); color: var(--bg); }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+
+  /* ---------- Background canvas ---------- */
+  #bg {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+    opacity: 0; transition: opacity 1200ms var(--ease-out);
+  }
+  #bg.on { opacity: 1; }
+  main, header.site, footer.site { position: relative; z-index: 1; }
+
+  .wrap {
+    width: 100%; max-width: var(--maxw); margin: 0 auto;
+    padding-left: var(--gutter); padding-right: var(--gutter);
+  }
+
+  /* ---------- Nav ---------- */
+  header.site {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: saturate(140%) blur(12px);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 300ms var(--ease-out);
+  }
+  header.site[data-scrolled="true"] { border-bottom-color: var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; }
+  .brand { font-weight: 600; letter-spacing: -0.02em; font-size: 16px; white-space: nowrap; }
+  .brand .dim { color: var(--ink-4); font-weight: 400; }
+  .nav-links { display: flex; gap: 28px; font-size: 15px; color: var(--ink-3); white-space: nowrap; }
+  .nav-links a { transition: color 160ms var(--ease-out); }
+  .nav-links a.active { color: var(--ink); }
+  @media (hover: hover) and (pointer: fine) { .nav-links a:hover { color: var(--ink); } }
+  @media (max-width: 640px) {
+    .nav-links { gap: 20px; font-size: 14px; }
+    .nav-links a[data-opt] { display: none; }
+  }
+  @media (max-width: 480px) {
+    .brand .dim { display: none; }
+    .nav-links { gap: 15px; font-size: 13.5px; }
+    .nav-links a { padding: 6px 0; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-top: clamp(72px, 15vh, 160px); padding-bottom: clamp(56px, 10vh, 104px); }
+  .eyebrow {
+    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-4); font-weight: 500; margin: 0 0 28px;
+  }
+  .eyebrow .pulse {
+    display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--ink); margin-right: 8px; vertical-align: middle;
+    animation: pulse 2.8s var(--ease-out) infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+  @media (prefers-reduced-motion: reduce) { .eyebrow .pulse { animation: none; } }
+
+  h1.headline {
+    margin: 0;
+    font-size: clamp(2.3rem, 6.2vw, 4.6rem);
+    line-height: 1.04; letter-spacing: -0.04em; font-weight: 600;
+    max-width: 18ch;
+  }
+  .subhead {
+    margin: 30px 0 0;
+    font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+    line-height: 1.5; color: var(--ink-2); max-width: 46ch;
+    letter-spacing: -0.01em;
+  }
+  .cta-row { margin-top: 40px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--ink); color: var(--bg);
+    font-size: 15px; font-weight: 500; letter-spacing: -0.01em;
+    padding: 13px 22px; border-radius: 999px;
+    border: 1px solid var(--ink);
+    transition: transform 160ms var(--ease-out), opacity 200ms var(--ease-out);
+  }
+  .btn:active { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) { .btn:hover { opacity: 0.86; } }
+  .btn-text {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 15px; color: var(--ink-3);
+    transition: color 160ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) { .btn-text:hover { color: var(--ink); } }
+
+  /* ---------- Section scaffolding ---------- */
+  section { position: relative; }
+  .rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+  .sec-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+    padding-top: clamp(56px, 10vh, 92px); padding-bottom: 36px;
+  }
+  .sec-label {
+    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-4); font-weight: 500;
+  }
+  .sec-note { font-size: 14px; color: var(--ink-4); text-align: right; }
+
+  /* ---------- Services ---------- */
+  .svc-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px; background: var(--line);
+    border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    margin-bottom: clamp(24px, 5vh, 48px);
+  }
+  .svc { background: var(--bg); padding: clamp(24px, 4vw, 40px); }
+  .svc-n { font-size: 12.5px; letter-spacing: 0.06em; color: var(--ink-4); font-weight: 500; }
+  .svc h3 {
+    margin: 16px 0 10px; font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+    letter-spacing: -0.025em; font-weight: 600; line-height: 1.15;
+  }
+  .svc p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-3); max-width: 42ch; }
+  @media (max-width: 680px) { .svc-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- Case studies ---------- */
+  .cases { display: grid; gap: 0; }
+  .case {
+    display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+    gap: 24px 48px; padding: 40px 0;
+    border-top: 1px solid var(--line); align-items: start;
+  }
+  .case:last-of-type { border-bottom: 1px solid var(--line); }
+  @media (max-width: 720px) { .case { grid-template-columns: 1fr; gap: 16px; padding: 32px 0; } }
+
+  .case-head { display: flex; flex-direction: column; gap: 12px; }
+  .case-title { display: flex; align-items: center; gap: 14px; }
+  .case-mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 28px; width: 28px; flex: none;
+  }
+  .case-mark svg { height: 26px; width: auto; display: block; }
+  .case-name { font-size: clamp(1.4rem, 3vw, 1.85rem); letter-spacing: -0.03em; font-weight: 600; line-height: 1; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12.5px; letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 500;
+  }
+  .kicker .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--ink); display: inline-block; }
+  .kicker .dot.hollow { background: transparent; border: 1px solid var(--ink-4); }
+
+  .case-body { display: flex; flex-direction: column; gap: 10px; padding-top: 2px; }
+  .case-built { font-size: clamp(1.05rem, 2.2vw, 1.2rem); line-height: 1.5; letter-spacing: -0.01em; color: var(--ink); margin: 0; }
+  .case-outcome {
+    margin: 2px 0 0; font-size: 15px; line-height: 1.55; color: var(--ink-3);
+    display: flex; gap: 10px;
+  }
+  .case-outcome .lbl { color: var(--ink); font-weight: 600; white-space: nowrap; }
+  .case-outcome.hack { align-items: center; }
+  .mini-mark { height: 13px; width: 13px; flex: none; fill: currentColor; display: inline-block; vertical-align: middle; }
+
+  /* outcome-only rows (career wins) */
+  .win { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr); }
+  .win .case-name { font-size: clamp(1.15rem, 2.4vw, 1.4rem); }
+
+  /* client placeholder */
+  .placeholder {
+    margin-top: 28px; padding: 28px clamp(20px, 3vw, 32px);
+    border: 1px dashed var(--line-strong); border-radius: 14px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .placeholder .k { font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-4); font-weight: 500; }
+  .placeholder p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-3); max-width: 60ch; }
+
+  /* ---------- Credibility strip ---------- */
+  .cred { padding: clamp(40px, 7vh, 72px) 0; }
+  .cred-label {
+    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-4); font-weight: 500; margin: 0 0 28px;
+  }
+  .cred-row { display: flex; align-items: center; gap: clamp(28px, 6vw, 72px); flex-wrap: wrap; }
+  .cred-mark { display: inline-flex; align-items: center; color: var(--ink); opacity: 0.85; }
+  .cred-mark svg { height: 26px; width: auto; display: block; fill: currentColor; }
+  .cred-mark svg.sym { height: 17px; }
+  .cred-mark .wm { font-size: 15px; font-weight: 600; letter-spacing: 0.01em; color: var(--ink); }
+
+  /* ---------- Contact ---------- */
+  .contact { padding-top: clamp(64px, 12vh, 120px); padding-bottom: clamp(72px, 13vh, 128px); }
+  .contact h2 {
+    margin: 0; font-size: clamp(2rem, 5.4vw, 3.4rem);
+    line-height: 1.08; letter-spacing: -0.035em; font-weight: 600; max-width: 20ch;
+  }
+  .contact p { margin: 24px 0 0; font-size: clamp(1.05rem, 2.2vw, 1.25rem); color: var(--ink-3); max-width: 44ch; line-height: 1.55; }
+  .email-link {
+    display: inline-block; margin-top: 40px;
+    font-size: clamp(1.3rem, 3.6vw, 2rem); letter-spacing: -0.03em; font-weight: 500;
+    background-image: linear-gradient(var(--ink), var(--ink));
+    background-size: 100% 1px; background-repeat: no-repeat; background-position: 0 100%;
+    padding-bottom: 4px; transition: background-size 320ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) { .email-link:hover { background-size: 0% 1px; } }
+  .socials { margin-top: 44px; display: flex; gap: 28px; flex-wrap: wrap; font-size: 15px; color: var(--ink-3); }
+  .socials a { position: relative; transition: color 160ms var(--ease-out); }
+  .socials a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px;
+    background: var(--ink); transform: scaleX(0); transform-origin: left;
+    transition: transform 220ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .socials a:hover { color: var(--ink); }
+    .socials a:hover::after { transform: scaleX(1); }
+  }
+
+  /* ---------- Footer ---------- */
+  footer.site { border-top: 1px solid var(--line); padding-top: 40px; padding-bottom: 56px; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--ink-4); }
+  .foot .brand-f { color: var(--ink-3); font-weight: 500; letter-spacing: -0.01em; }
+
+  /* ---------- Reveal ---------- */
+  .reveal {
+    opacity: 0; transform: translateY(14px);
+    transition: opacity 640ms var(--ease-out), transform 640ms var(--ease-out);
+    will-change: opacity, transform;
+  }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+</style>
+</head>
+<body>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="site" id="siteHeader">
+  <div class="wrap nav">
+    <a class="brand" href="../" aria-label="Lundy Pang, home">Lundy Pang<span class="dim"> · SG</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../#ventures">Ventures</a>
+      <a href="../#experience" data-opt>Experience</a>
+      <a href="./" class="active" aria-current="page">Consulting</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="headline">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span class="pulse" aria-hidden="true"></span>Consulting · Available</p>
+      <h1 class="headline reveal" id="headline">I help teams ship crypto and consumer products that hold up in production.</h1>
+      <p class="subhead reveal">Independent builder out of Singapore. I take an idea to a live, on-chain product and stay close enough to the code to keep it reliable.</p>
+      <div class="cta-row reveal">
+        <a class="btn" href="mailto:hi@lundypgk.com">Work with me <span aria-hidden="true">→</span></a>
+        <a class="btn-text" href="../#ventures">See what I've built <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT I DO -->
+  <section id="services" aria-labelledby="svc-label">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-label" id="svc-label">What I do</span>
+        <span class="sec-note">Scope to fit</span>
+      </div>
+
+      <div class="svc-grid">
+        <div class="svc reveal">
+          <span class="svc-n">01</span>
+          <h3>0-to-1 product</h3>
+          <p>From a rough idea to something real people use. I design it, build it, and get it live, without a team to spin up first.</p>
+        </div>
+        <div class="svc reveal">
+          <span class="svc-n">02</span>
+          <h3>Crypto &amp; on-chain</h3>
+          <p>Prediction markets, real-world assets, gacha, and the smart contracts under them. On-chain products that settle correctly and stay simple to use.</p>
+        </div>
+        <div class="svc reveal">
+          <span class="svc-n">03</span>
+          <h3>Data science &amp; ML</h3>
+          <p>Models and pipelines that earn their place. Built end to end and measured against a real baseline, not a demo.</p>
+        </div>
+        <div class="svc reveal">
+          <span class="svc-n">04</span>
+          <h3>Trading &amp; reliability</h3>
+          <p>Systematic trading on crypto perps, and payments-grade reliability: observability, alerting, and systems that run unattended.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- SELECTED WORK (case studies, outcome-led) -->
+  <section id="work" aria-labelledby="cs-label">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-label" id="cs-label">Selected work</span>
+        <span class="sec-note">Proof, not promises</span>
+      </div>
+
+      <div class="cases">
+
+        <!-- Speculate -->
+        <div class="case reveal">
+          <div class="case-head">
+            <div class="case-title">
+              <span class="case-mark" aria-hidden="true"><svg width="331" height="408" viewBox="0 0 331 408" xmlns="http://www.w3.org/2000/svg"><path fill="#0a0a0a" d="M160.0 0.0A160 160 0 0 0 160.0 320.0Z"/><path fill="#d4d4d4" d="M171.0 88.0A160 160 0 0 1 171.0 408.0Z"/></svg></span>
+              <span class="case-name">Speculate</span>
+            </div>
+            <span class="kicker"><span class="dot" aria-hidden="true"></span>On-chain · consumer</span>
+          </div>
+          <div class="case-body">
+            <p class="case-built">Built an on-chain prediction market with a collectible-card gacha on top.</p>
+            <p class="case-outcome"><span class="lbl">Outcome</span><span>A live product at speculate.today: real graded cards, instant reveals, and one-tap sell-back, settled on-chain.</span></p>
+          </div>
+        </div>
+
+        <!-- Unbrowse -->
+        <div class="case reveal">
+          <div class="case-head">
+            <div class="case-title">
+              <span class="case-mark" aria-hidden="true"><svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="24" fill="#0a0a0a"/><path d="M33 26 V55 a17 17 0 0 0 34 0 V26" fill="none" stroke="#ffffff" stroke-width="16"/><rect x="25" y="21" width="16" height="13" fill="#ffffff"/><rect x="59" y="21" width="16" height="13" fill="#ffffff"/></svg></span>
+              <span class="case-name">Unbrowse</span>
+            </div>
+            <span class="kicker"><span class="dot" aria-hidden="true"></span>AI infrastructure</span>
+          </div>
+          <div class="case-body">
+            <p class="case-built">Built infrastructure that lets AI agents use a website through the requests the site already sends.</p>
+            <p class="case-outcome"><span class="lbl">Outcome</span><span>A live product at unbrowse.ai that is faster than driving a headless browser and doesn't break when a page's layout changes.</span></p>
+          </div>
+        </div>
+
+        <!-- Archive Labs -->
+        <div class="case reveal">
+          <div class="case-head">
+            <div class="case-title">
+              <span class="case-mark" aria-hidden="true"><svg width="420" height="380" viewBox="40 80 420 380" xmlns="http://www.w3.org/2000/svg"><path fill="#0a0a0a" d="M273.029480,121.682312 C268.805481,118.687332 265.031158,115.203392 261.324188,111.581367 C255.616165,106.004128 249.719742,100.617149 242.874390,96.359596 C228.932373,87.688164 215.974670,90.277374 207.583633,103.709892 C205.563446,106.943855 203.810379,110.382378 202.280624,113.878304 C196.529877,127.020370 192.821274,140.886581 188.158234,154.414795 C180.227127,177.424149 166.479324,194.697586 142.279221,202.000671 C137.981949,203.297516 133.739655,204.819290 129.565186,206.472565 C115.581535,212.010666 101.696785,217.871887 91.178734,229.138458 C87.867996,232.684814 85.716263,233.576080 81.358437,230.470490 C71.948021,223.764236 60.374451,224.605164 51.845272,231.950958 C44.337955,238.416687 40.786072,246.873016 42.673836,256.508057 C44.702255,266.860962 51.278522,274.338470 61.667553,277.014771 C66.483612,278.255463 66.397209,280.838898 65.981903,284.239258 C64.364426,297.482758 64.851692,310.692230 69.533432,323.168732 C77.878571,345.407990 82.874031,368.358887 86.629990,391.722168 C88.265968,401.898499 91.263947,411.880493 97.397003,420.512451 C101.889618,426.835632 107.572800,431.689575 115.533806,432.547333 C129.824112,434.087067 139.585587,426.886475 143.625732,412.717743 C145.413284,406.448822 145.982803,399.982941 147.416992,393.664795 C149.129013,386.122650 151.205750,384.890839 158.988831,386.075165 C171.304855,387.949158 183.568802,390.354004 196.145523,389.995148 C204.305252,389.762360 212.486572,390.170624 220.638580,389.826416 C225.472626,389.622284 227.898773,391.410492 229.268814,396.014496 C231.352051,403.015106 233.589569,410.029785 236.522537,416.704041 C241.322845,427.627655 246.782211,438.484894 259.623749,441.873871 C272.240509,445.203552 284.061096,442.851410 289.710419,431.960205 C292.603821,426.382019 291.756012,420.608704 291.214905,414.856293 C290.449158,406.715363 290.299896,398.638885 291.337494,390.487793 C291.847260,386.483307 293.566040,384.740601 297.414673,383.987396 C312.162384,381.101196 326.511414,377.016632 339.581055,369.236786 C341.385712,368.162567 343.959351,367.447479 345.423615,369.748566 C346.880615,372.038239 344.462128,373.330322 343.184326,374.678680 C342.058655,375.866486 340.622894,376.786804 339.242432,377.702026 C334.626770,380.762177 329.455017,382.702545 324.330597,384.639038 C321.139099,385.845093 319.906494,387.652863 320.162628,391.002014 C320.694946,397.964020 320.849823,404.956207 321.442444,411.911926 C322.567047,425.111206 328.516449,432.431152 339.825195,434.914581 C352.158539,437.623047 364.623260,433.091217 369.953644,423.568970 C373.741547,416.802185 374.813690,409.076782 376.540405,401.644897 C383.528625,371.567749 393.340332,342.882294 413.293396,318.428070 C423.788788,305.565063 431.442566,290.848511 435.355957,274.573639 C441.522736,248.927444 438.912292,223.702332 430.611633,198.921844 C421.779785,172.555389 410.466339,147.151520 400.202362,121.342857 C396.499603,112.032265 391.366211,103.378937 384.304352,96.108047 C373.936035,85.432770 364.809601,85.678398 354.964935,96.726532 C350.733368,101.475349 347.612946,107.020378 343.939941,112.169586 C339.033844,119.047394 332.864288,123.382339 323.871704,123.137558 C312.558960,122.829613 301.240143,122.900536 290.032043,125.091469 C284.282013,126.215477 278.754395,125.097672 273.029480,121.682312 M159.028122,408.418732 C159.557007,410.169128 159.925568,411.988251 160.641510,413.658478 C164.508469,422.679504 171.043655,428.863312 180.859436,430.379150 C190.127213,431.810333 197.257904,427.191986 203.031738,420.395355 C206.953781,415.778473 209.396622,410.259064 211.441666,404.618042 C213.447189,399.086090 212.776718,398.096588 206.839661,398.212067 C192.494278,398.490967 178.302094,397.275940 164.208405,394.605225 C157.978271,393.424683 156.771820,394.827179 157.927643,401.204803 C158.312820,403.330139 158.575256,405.477722 159.028122,408.418732 z"/><path fill="#ffffff" d="M289.742676,228.146713 C290.119781,230.209259 290.351532,231.857315 290.735138,233.469193 C291.971405,238.663467 290.870605,239.815842 285.703644,238.648178 C276.486755,236.565247 270.587982,229.032852 270.784760,219.597519 C270.964325,210.985245 277.486450,203.616348 286.217438,202.040924 C289.954742,201.366577 291.508667,202.274078 290.622772,206.473007 C289.146973,213.467743 288.172699,220.555176 289.742676,228.146713 z"/><path fill="#ffffff" d="M375.677246,214.258942 C374.405945,208.704819 373.194061,203.579254 371.997467,198.518250 C380.412048,195.195831 390.991638,201.960678 393.111481,211.616959 C394.952209,220.001862 390.526154,228.787445 382.746155,232.191803 C378.387115,234.099228 377.023102,233.296021 376.833130,228.551758 C376.647430,223.913895 377.089905,219.231674 375.677246,214.258942 z"/><path fill="#ffffff" d="M373.374695,228.744644 C373.580170,234.008835 370.654266,233.506424 367.859253,232.134247 C361.149231,228.840012 357.543335,223.061401 357.380554,215.800751 C357.222839,208.765945 360.389465,203.078232 367.647156,199.260025 C372.193787,208.672333 373.355682,218.350540 373.374695,228.744644 z"/><path fill="#ffffff" d="M294.898682,204.620575 C298.978516,204.157822 303.780151,208.321838 305.738129,213.559158 C308.558655,221.103699 306.243561,229.646622 300.083710,234.841797 C297.406372,237.099823 295.411133,237.436493 294.429199,233.397049 C292.116455,223.882980 291.385406,214.386414 294.898682,204.620575 z"/><path fill="#ffffff" d="M345.068726,240.086609 C347.041748,245.501617 344.123657,250.460785 338.609222,251.857056 C334.888306,252.799210 327.672852,248.625443 327.048492,245.007568 C326.476837,241.695221 328.791809,240.075531 331.387482,239.221970 C335.855225,237.752762 340.428192,236.978973 345.068726,240.086609 z"/></svg></span>
+              <span class="case-name">Archive Labs</span>
+            </div>
+            <span class="kicker"><span class="dot hollow" aria-hidden="true"></span>RWA · phased out</span>
+          </div>
+          <div class="case-body">
+            <p class="case-built">Built a sealed-collectibles exchange, Pokémon sets traded as real-world assets on crypto rails.</p>
+            <p class="case-outcome hack"><span class="lbl">Outcome</span><span><svg width="24" height="24" class="mini-mark" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M16.624 13.9202l2.7175 2.7154-7.353 7.353-7.353-7.352 2.7175-2.7164 4.6355 4.6595 4.6356-4.6595zm4.6366-4.6366L24 12l-2.7154 2.7164L18.5682 12l2.6924-2.7164zm-9.272.001l2.7163 2.6914-2.7164 2.7174v-.001L9.2721 12l2.7164-2.7154zm-9.2722-.001L5.4088 12l-2.6914 2.6924L0 12l2.7164-2.7164zM11.9885.0115l7.353 7.329-2.7174 2.7154-4.6356-4.6356-4.6355 4.6595-2.7174-2.7154 7.353-7.353z"/></svg> A top team at the Binance RWA Hackathon.</span></p>
+          </div>
+        </div>
+
+        <!-- Career wins as outcomes -->
+        <div class="case win reveal">
+          <div class="case-head">
+            <div class="case-title"><span class="case-name">Visa</span></div>
+            <span class="kicker"><span class="dot" aria-hidden="true"></span>Payments reliability</span>
+          </div>
+          <div class="case-body">
+            <p class="case-built">Built a GenAI RAG ops assistant and C# observability and alerting for Visa's core payments authorization server.</p>
+            <p class="case-outcome"><span class="lbl">Outcome</span><span>Faster incident response and clearer signal on a system that clears payments at scale.</span></p>
+          </div>
+        </div>
+
+        <div class="case win reveal">
+          <div class="case-head">
+            <div class="case-title"><span class="case-name">Symrise</span></div>
+            <span class="kicker"><span class="dot" aria-hidden="true"></span>Data science</span>
+          </div>
+          <div class="case-body">
+            <p class="case-built">Built an end-to-end ML pipeline for fragrance formulation from neuroscience and brainwave data.</p>
+            <p class="case-outcome"><span class="lbl">Outcome</span><span>Beat a 15-year-old industry benchmark.</span></p>
+          </div>
+        </div>
+
+        <div class="case win reveal">
+          <div class="case-head">
+            <div class="case-title"><span class="case-name">Truly Financial</span></div>
+            <span class="kicker"><span class="dot" aria-hidden="true"></span>Fintech analytics</span>
+          </div>
+          <div class="case-body">
+            <p class="case-built">Rebuilt customer onboarding and KPI analytics for a cross-border payments product.</p>
+            <p class="case-outcome"><span class="lbl">Outcome</span><span>Cut account-registration time by 74%, with KPI work driving toward a 16% lift in signups.</span></p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="placeholder reveal">
+        <span class="k">Client engagements</span>
+        <p>Dedicated consulting case studies live here. They're under wraps until each client is happy to be named, so they're available on request for now. [Lundy to supply client names, scope, and results.]</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- CREDIBILITY STRIP -->
+  <section class="cred" aria-labelledby="cred-label">
+    <div class="wrap">
+      <p class="cred-label" id="cred-label">Built at, and with</p>
+      <div class="cred-row reveal">
+        <span class="cred-mark" aria-label="Visa"><svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.112 8.262L5.97 15.758H3.92L2.374 9.775c-.094-.368-.175-.503-.461-.658C1.447 8.864.677 8.627 0 8.479l.046-.217h3.3a.904.904 0 01.894.764l.817 4.338 2.018-5.102zm8.033 5.049c.008-1.979-2.736-2.088-2.717-2.972.006-.269.262-.555.822-.628a3.66 3.66 0 011.913.336l.34-1.59a5.207 5.207 0 00-1.814-.333c-1.917 0-3.266 1.02-3.278 2.479-.012 1.079.963 1.68 1.698 2.04.756.367 1.01.603 1.006.931-.005.504-.602.725-1.16.734-.975.015-1.54-.263-1.992-.473l-.351 1.642c.453.208 1.289.39 2.156.398 2.037 0 3.37-1.006 3.377-2.564m5.061 2.447H24l-1.565-7.496h-1.656a.883.883 0 00-.826.55l-2.909 6.946h2.036l.405-1.12h2.488zm-2.163-2.656l1.02-2.815.588 2.815zm-8.16-4.84l-1.603 7.496H8.34l1.605-7.496z"/></svg></span>
+        <span class="cred-mark" aria-label="Symrise"><svg width="1582.9999" height="471.4" class="sym" viewBox="-400 200 1582.9999 471.4" xmlns="http://www.w3.org/2000/svg"><path d="m 1183,425.4 c 0,-58.8 -26.4,-118 -103.2,-118 -76.4,0 -120.8,58.8 -120.8,139 0,81.8 41.2,137.8 130.2,137.8 30.8,0 61,-7.6 77.4,-15.4 v -39 c -18.6,9.4 -44,16.4 -75.8,16.4 -59.8,0 -83,-40.6 -83.4,-100 H 1182 c 0.4,-6.6 1,-13.8 1,-20.8 z m -48.4,-11.6 h -125.2 c 6,-50.6 35.2,-69.2 69.2,-69.2 37.4,0 56,32.4 56,66.4 z m -335,-34.6 c 0,-22 16,-34.6 48.8,-34.6 25.8,0 51,8.2 64.2,14.2 v -39.6 c -12.6,-5.4 -37.8,-12 -66,-12 -55.4,0 -92.8,23.6 -92.8,75.8 0,42.2 28.6,63.2 72.6,78 37.4,13.2 55,19.2 55,45 0,28 -19.2,40.6 -56,40.6 -24.8,0 -56,-8.8 -73,-16.4 v 39 c 19.2,9.4 51,14.8 80.2,14.8 57.2,0 95.6,-30.8 95.6,-80.8 0,-53.2 -42.8,-70.4 -80.2,-82.4 -34.2,-11.4 -48.4,-20.2 -48.4,-41.6 z M 703.2,230.8 c 0,-17 -14.2,-30.8 -31.4,-30.8 -17.6,0 -31.4,13.8 -31.4,30.8 0,17 13.8,30.8 31.4,30.8 17,0 31.4,-13.6 31.4,-30.8 z M 580.6,350 c 12,0 21.4,2.2 28,3.8 v -43.2 c -6.6,-1.6 -16,-3.2 -23,-3.2 -29.6,0 -51.6,13.8 -67,32.4 v -28 h -47.2 v 268 h 47.2 V 374.2 c 14.6,-12.6 30.6,-24.2 62,-24.2 z M 364.8,579.6 h 46.6 V 402.2 c 0,-55.4 -22.6,-95 -85.6,-95 -33.6,0 -61,12 -83.4,28 -13.2,-17 -35.2,-28 -60.4,-28 -35.2,0 -62,14.8 -76.4,25.8 V 311.6 H 59 v 268 h 47 V 365.4 c 13.8,-9.4 33.6,-19.2 53.8,-19.2 33.6,0 52.2,17.6 52.2,61 v 172.4 h 46.6 V 397.8 c 0,-15.4 -2.8,-28.6 -5,-35.8 12.6,-6.6 34.6,-16 56,-16 45,0 55,25.8 55,63.8 V 579.6 Z M -72.6,601 26.4,311.6 h -47.8 l -64.2,208.8 h -1.2 l -73,-208.8 h -50 l 98.4,268.6 -2.4,7.6 c -7.6,25.8 -21.4,46.2 -51,46.2 -9.8,0 -22,-1.6 -29.6,-3.8 V 667 c 10.4,3.2 18.6,4.4 33.6,4.4 48.8,0 71.2,-21.6 88.2,-70.4 z M -352.8,379.2 c 0,-22 16,-34.6 48.8,-34.6 25.8,0 51,8.2 64.2,14.2 v -39.6 c -12.6,-5.4 -37.8,-12 -66,-12 -55.4,0 -92.8,23.6 -92.8,75.8 0,42.2 28.6,63.2 72.6,78 37.4,13.2 55,19.2 55,45 0,28 -19.2,40.6 -56,40.6 -24.8,0 -56,-8.8 -73,-16.4 v 39 c 19.2,9.4 51,14.8 80.2,14.8 57.2,0 95.6,-30.8 95.6,-80.8 0,-53.2 -42.8,-70.4 -80.2,-82.4 -34,-11.4 -48.4,-20.2 -48.4,-41.6 z M 695.4,311.6 h -47.2 v 268 h 47.2 z" fill="currentColor"/></svg></span>
+        <span class="cred-mark" aria-label="Foodpanda"><svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.224 0a3.14 3.14 0 00-3.14 3.127 3.1 3.1 0 001.079 2.36 11.811 11.811 0 00-2.037 6.639C.126 18.68 5.458 24 12 24c6.542 0 11.874-5.32 11.874-11.874a11.69 11.69 0 00-2.025-6.614 3.136 3.136 0 001.09-2.373A3.132 3.132 0 0019.8.012a3.118 3.118 0 00-2.636 1.438A11.792 11.792 0 0012.012.264c-1.845 0-3.595.419-5.152 1.174A3.133 3.133 0 004.224 0zM12 1.198c1.713 0 3.331.396 4.78 1.102a10.995 10.995 0 014.29 3.715 10.89 10.89 0 011.882 6.135c.011 6.039-4.901 10.951-10.94 10.951-6.04 0-10.951-4.912-10.951-10.951 0-2.277.694-4.386 1.88-6.135A11.08 11.08 0 017.232 2.3 10.773 10.773 0 0112 1.198zM7.367 6.345c-.853.012-1.743.292-2.28.653-1.031.682-2.29 2.156-2.085 4.181.191 2.025 1.785 3.283 2.612 3.283.826 0 1.234-.42 1.485-1.45.252-1.018 1.115-2.192 2.217-3.45s-.024-2.469-.024-2.469c-.393-.513-1.052-.727-1.755-.747a3.952 3.952 0 00-.17-.001zm9.233.007l-.17.001c-.702.02-1.358.233-1.746.752 0 0-1.126 1.21-.024 2.469 1.114 1.258 1.965 2.432 2.217 3.45.251 1.019.659 1.438 1.485 1.45.827 0 2.409-1.258 2.612-3.283.204-2.025-1.054-3.51-2.084-4.182-.544-.36-1.437-.643-2.29-.657zm-8.962 2c.348 0 .624.275.624.623-.012.335-.288.623-.624.623a.619.619 0 01-.623-.623c0-.348.276-.624.623-.624zm8.891 0c.348 0 .623.275.623.623-.012.335-.287.623-.623.623a.619.619 0 01-.623-.623c0-.348.288-.624.623-.624zm-4.541 4.025c-.527 0-2.06.096-2.06.587 0 .887 1.88 1.522 2.06 1.474.18.048 2.06-.587 2.06-1.474 0-.49-1.52-.587-2.06-.587zM9.076 15.17c0 1.414 1.294 2.564 2.912 2.564 1.618 0 2.924-1.15 2.924-2.564z"/></svg></span>
+        <span class="cred-mark" aria-label="Binance RWA"><svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.624 13.9202l2.7175 2.7154-7.353 7.353-7.353-7.352 2.7175-2.7164 4.6355 4.6595 4.6356-4.6595zm4.6366-4.6366L24 12l-2.7154 2.7164L18.5682 12l2.6924-2.7164zm-9.272.001l2.7163 2.6914-2.7164 2.7174v-.001L9.2721 12l2.7164-2.7154zm-9.2722-.001L5.4088 12l-2.6914 2.6924L0 12l2.7164-2.7164zM11.9885.0115l7.353 7.329-2.7174 2.7154-4.6356-4.6356-4.6355 4.6595-2.7174-2.7154 7.353-7.353z"/></svg></span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 class="reveal" id="contact-h">Have something you need shipped? Let's talk.</h2>
+      <p class="reveal">Tell me what you're building and where it's stuck. If I'm the right person, I'll say so, and if I'm not, I'll tell you that too.</p>
+      <a class="email-link reveal" href="mailto:hi@lundypgk.com">hi@lundypgk.com</a>
+      <div class="socials reveal">
+        <a href="#" rel="noopener">X</a>
+        <a href="#" rel="noopener">GitHub</a>
+        <a href="#" rel="noopener">Telegram</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <span class="brand-f">Lundy Pang</span>
+    <span>Singapore · built in the open</span>
+    <span>&copy; 2026 Lundy Pang</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    // ---- Nav border on scroll ----
+    var header = document.getElementById('siteHeader');
+    function onScrollHeader() {
+      header.setAttribute('data-scrolled', window.scrollY > 8 ? 'true' : 'false');
+    }
+    onScrollHeader();
+    window.addEventListener('scroll', onScrollHeader, { passive: true });
+
+    // ---- Reveal on scroll ----
+    var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+      items.forEach(function (el) { io.observe(el); });
+    }
+
+    // ---- Scroll-driven background canvas (monochrome, very low contrast) ----
+    if (reduce || !fine) return;
+
+    var canvas = document.getElementById('bg');
+    var ctx = canvas.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0;
+    var scrollY = window.scrollY;
+    var targetScroll = scrollY;
+
+    function resize() {
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    window.addEventListener('scroll', function () { targetScroll = window.scrollY; }, { passive: true });
+
+    var cols, rows, spacing = 64;
+    function layout() {
+      cols = Math.ceil(W / spacing) + 2;
+      rows = Math.ceil(H / spacing) + 2;
+    }
+    layout();
+    window.addEventListener('resize', layout);
+
+    var t = 0;
+    function frame() {
+      scrollY += (targetScroll - scrollY) * 0.08;
+      t += 0.0016;
+      ctx.clearRect(0, 0, W, H);
+
+      var shift = (scrollY * 0.04) % H;
+      var g = ctx.createLinearGradient(0, -shift, W, H - shift);
+      g.addColorStop(0, 'rgba(0,0,0,0.000)');
+      g.addColorStop(0.5, 'rgba(0,0,0,0.012)');
+      g.addColorStop(1, 'rgba(0,0,0,0.000)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+
+      var off = (scrollY * 0.12) % spacing;
+      for (var i = 0; i < cols; i++) {
+        for (var j = 0; j < rows; j++) {
+          var x = i * spacing - spacing + (Math.sin(t + j * 0.5) * 3);
+          var y = j * spacing - spacing - off + (Math.cos(t + i * 0.4) * 3);
+          var d = 0.9 + 0.5 * Math.sin(t * 2 + i * 0.6 + j * 0.9);
+          var a = 0.02 + 0.03 * (0.5 + 0.5 * Math.sin(t + i * 0.3 - j * 0.3));
+          ctx.beginPath();
+          ctx.arc(x, y, Math.max(0.3, d), 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(0,0,0,' + a.toFixed(3) + ')';
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(function () {
+      canvas.classList.add('on');
+      requestAnimationFrame(frame);
+    });
+  })();
+</script>
+
+</body>
+</html>
