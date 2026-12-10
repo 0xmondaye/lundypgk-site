@@ -612,6 +612,7 @@
   /* keep the pinned dial clear of the sticky title on desktop */
   /* desktop: the title rides inside the pinned block, so it sticks and releases with the wheel */
   .exp-pin-title { display: none; }
+  .tl-tail { display: none; }
   .exp-enhanced .exp-header { display: none; }
   .exp-enhanced .exp-sticky { flex-direction: column; align-items: stretch; justify-content: flex-start; padding-top: 80px; box-sizing: border-box; }
   .exp-enhanced .exp-pin-title { display: block; margin: 0; }
@@ -625,7 +626,8 @@
     #experience .exp-header .exp-title { margin: 6px 0 0; font-size: 1.8rem; }
 
     /* the list becomes a stack of cascading cards */
-    #experience .timeline { position: static; padding: 14px 0 46vh; }
+    #experience .timeline { position: static; padding: 14px 0 0; }
+    #experience .tl-tail { display: block; height: 45vh; }
     #experience .tl-rail, #experience .tl-rail-fill, #experience .tl-node { display: none; }
     #experience .tl-item {
       position: sticky;
@@ -638,6 +640,8 @@
       border-radius: 20px;
       box-shadow: 0 12px 34px rgba(0,0,0,.10);
     }
+    /* NB: the last experience card KEEPS its 48vh margin — that trailing room, plus
+       .tl-tail below, is what holds the whole cascade pinned while the last card lands. */
     #experience .tl-item:last-child { margin-bottom: 0; }
     #experience .tl-date { order: 0; flex-direction: row; align-items: baseline; gap: 7px; padding: 0; }
     #experience .tl-item:nth-of-type(1) { top: 156px; z-index: 1; }
@@ -989,7 +993,8 @@
             <p class="exp-desc">Honours degree focused on machine learning and data analytics.</p>
           </div>
         </div>
-
+        <!-- cascade tail: real trailing box holds the full stack pinned on mobile (sticky ignores parent padding) -->
+        <div class="tl-tail" aria-hidden="true"></div>
       </div>
     </div>
   </section>
