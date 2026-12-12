@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- unbrowse mark: Uni's U-magnet on the night ground -->
+  <rect width="100" height="100" rx="24" fill="#04060E"/>
+  <path d="M33 26 V55 a17 17 0 0 0 34 0 V26" fill="none" stroke="#1F5EFF" stroke-width="16"/>
+  <rect x="25" y="21" width="16" height="13" fill="#F4F6FB"/>
+  <rect x="59" y="21" width="16" height="13" fill="#F4F6FB"/>
+</svg>

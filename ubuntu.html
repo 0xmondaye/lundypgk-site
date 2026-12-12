@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Lundy Pang — Ubuntu</title>
+<meta name="description" content="Lundy Pang's portfolio, as a retro desktop. Builder, Singapore.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --desk-top:#2d6fd8;        /* sky top */
+    --desk-mid:#6aa8ef;        /* sky mid */
+    --hill:#5a9c2e;            /* grass */
+    --title-a:#0a62d8;         /* title bar gradient */
+    --title-b:#2b8bff;
+    --title-dim-a:#7a7a8c;
+    --title-dim-b:#b4b4c4;
+    --win-face:#ece9d8;        /* classic luna beige */
+    --win-border:#0a3d91;
+    --btn-face:#ece9d8;
+    --taskbar-a:#2a8734;       /* green start */
+    --taskbar-b:#3fae47;
+    --bar-a:#245edb;           /* taskbar blue */
+    --bar-b:#3f8cf3;
+    --ink:#101010;
+    --link:#0a3bb5;
+    --font: Tahoma, "Segoe UI", Verdana, Geneva, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;overflow:hidden;clip:auto}
+  html,body{overflow-x:clip}
+  body{
+    font-family:var(--font);
+    font-size:13px;
+    color:var(--ink);
+    -webkit-user-select:none;user-select:none;
+    -webkit-tap-highlight-color:transparent;
+    background:#1b4f9c;
+  }
+
+  /* ---------- Desktop / wallpaper (Bliss-like, drawn in CSS) ---------- */
+  #desktop{
+    position:fixed;inset:0;overflow:hidden;
+    background:#3f86e4 url("wallpaper.jpg") center center / cover no-repeat;
+  }
+  .cloud{display:none}
+
+  /* ---------- Top menu bar (like the reference) ---------- */
+  #topbar{
+    position:absolute;top:0;left:0;right:0;height:26px;z-index:50;
+    display:flex;align-items:center;gap:2px;padding:0 8px;
+    background:linear-gradient(#f6f4ec,#dcd8c8);
+    border-bottom:1px solid #9a927c;
+    font-size:12px;
+  }
+  #topbar .brand{font-weight:bold;margin-right:14px;white-space:nowrap}
+  #topbar .brand b{color:#0a3bb5}
+  #topbar .mi{padding:3px 9px;border-radius:3px;cursor:pointer}
+  #topbar .mi:hover{background:#2b6fe0;color:#fff}
+  #topbar .spacer{flex:1}
+  #topbar .sys{opacity:.7;font-size:11px;padding-right:2px}
+
+  /* ---------- Desktop icons ---------- */
+  #icons{position:absolute;top:14px;left:10px;z-index:10;
+    display:grid;grid-template-columns:repeat(2,84px);gap:6px 10px;}
+  .icon{width:84px;padding:7px 4px 6px;border:1px solid transparent;border-radius:3px;
+    display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;text-align:center;}
+  .icon .glyph{width:40px;height:40px;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.45))}
+  .icon .label{color:#fff;font-size:12px;line-height:1.15;text-shadow:0 1px 2px #003, 1px 0 1px #003;
+    padding:1px 3px;border-radius:2px;}
+  .icon.sel{background:rgba(49,106,197,.45);border-color:rgba(255,255,255,.35)}
+  .icon.sel .label{background:#3167c5}
+  .icon:focus-visible{outline:2px solid #fff;outline-offset:1px}
+
+  /* ---------- Windows ---------- */
+  .win{position:absolute;min-width:260px;background:var(--win-face);
+    border:1px solid var(--win-border);border-radius:8px 8px 0 0;
+    box-shadow:0 10px 30px rgba(0,0,0,.45);
+    display:flex;flex-direction:column;z-index:20;overflow:hidden;}
+  .win.max{border-radius:0}
+  .titlebar{height:28px;flex:0 0 auto;display:flex;align-items:center;gap:7px;
+    padding:0 5px 0 7px;cursor:default;
+    background:linear-gradient(var(--title-b),var(--title-a) 8%, var(--title-a) 90%, #063a9c);
+    color:#fff;border-radius:7px 7px 0 0;}
+  .win.inactive .titlebar{background:linear-gradient(var(--title-dim-b),var(--title-dim-a));}
+  .titlebar .tico{width:16px;height:16px;flex:0 0 auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+  .titlebar .ttl{flex:1;font-weight:bold;font-size:12px;text-shadow:1px 1px 1px rgba(0,0,0,.5);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tbtn{width:21px;height:20px;border:1px solid #fff;border-radius:3px;cursor:pointer;
+    color:#fff;font:bold 12px/18px var(--font);text-align:center;
+    background:linear-gradient(#5aa0ff,#1f62d8);}
+  .tbtn.close{background:linear-gradient(#f3a07a,#d64b23)}
+  .tbtn:hover{filter:brightness(1.12)}
+  .tbtn:active{filter:brightness(.9)}
+  .winbody{flex:1;overflow:auto;background:#fff;margin:3px;border:1px solid #0a3d91;
+    border-radius:0 0 2px 2px;padding:14px 16px;-webkit-user-select:text;user-select:text;
+    font-size:13px;line-height:1.5;color:#161616}
+  .winbody h1{font-size:18px;margin:0 0 4px;color:#0a2e7a}
+  .winbody h2{font-size:14px;margin:16px 0 4px;color:#0a2e7a}
+  .winbody p{margin:0 0 10px;max-width:60ch}
+  .winbody a{color:var(--link)}
+  .meta{color:#5a5a5a;font-size:12px}
+  .pill{display:inline-block;font-size:11px;background:#e7edfb;color:#143a9c;
+    border:1px solid #b9c8ee;border-radius:10px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+  .pill.live{background:#e4f6e6;color:#1d6a28;border-color:#aedcb3}
+  .pill.off{background:#f0f0f0;color:#666;border-color:#ccc}
+  .entry{position:relative;border-top:1px solid #e4e4e4;padding:12px 0 12px 62px}
+  .entry:first-of-type{border-top:0}
+  .entry .logo{position:absolute;left:0;top:12px;width:46px;height:46px;
+    display:flex;align-items:center;justify-content:center;
+    background:#fff;border:1px solid #dfe3ea;border-radius:10px;padding:6px;
+    box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .entry .logo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+  .entry .t{font-weight:bold;font-size:14px;color:#111}
+  .entry .d{color:#777;font-size:11.5px;margin:1px 0 5px}
+  .biglink{display:inline-block;margin:2px 10px 2px 0;color:var(--link);font-weight:bold}
+  .cvbtn{display:inline-block;margin:2px 0 12px;background:linear-gradient(#5aa0ff,#2a6fd8);color:#fff;
+    border:1px solid #1a4fa0;border-radius:5px;padding:6px 14px;font-weight:bold;font-size:13px;
+    text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+  .cvbtn:hover{filter:brightness(1.08)}
+  .winbody ul{margin:4px 0 2px;padding-left:18px}
+  .winbody li{margin:3px 0;font-size:12.5px;line-height:1.45;color:#333}
+  .shell{font-family:"Consolas","Courier New",monospace;background:#0b1020;color:#9ef0b0;
+    padding:10px 12px;border-radius:4px;font-size:12.5px;line-height:1.5;white-space:pre-wrap;color:#8ef0a8}
+
+  /* ---------- Taskbar ---------- */
+  #taskbar{position:absolute;left:0;right:0;bottom:0;height:34px;z-index:60;
+    display:flex;align-items:stretch;gap:0;
+    background:linear-gradient(var(--bar-b),var(--bar-a) 10%, #1b48b8 90%, #0f36a0);
+    border-top:1px solid #6b9df5;}
+  #startbtn{display:flex;align-items:center;gap:7px;padding:0 16px 0 10px;cursor:pointer;
+    color:#fff;font-style:italic;font-weight:bold;font-size:15px;
+    text-shadow:1px 1px 2px rgba(0,0,0,.5);
+    background:linear-gradient(var(--taskbar-b),var(--taskbar-a) 50%, #1d6a28);
+    border-right:1px solid #1d6a28;border-radius:0 11px 11px 0;}
+  #startbtn:active{filter:brightness(.92)}
+  #startbtn .flag{width:18px;height:18px;flex:0 0 auto;background:#fff;border-radius:3px;
+    padding:2px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 2px rgba(0,0,0,.25)}
+  #startbtn .flag img{width:100%;height:100%;object-fit:contain;display:block}
+  #tasks{flex:1;display:flex;align-items:center;gap:4px;padding:3px 6px;overflow:hidden}
+  .task{height:26px;max-width:160px;min-width:110px;display:flex;align-items:center;gap:6px;
+    padding:0 9px;color:#fff;font-size:12px;cursor:pointer;border-radius:3px;
+    background:linear-gradient(#4f8cf0,#275fd0);border:1px solid #5b93f3;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .task.active{background:linear-gradient(#1b47b0,#2c66d8);box-shadow:inset 1px 1px 3px rgba(0,0,0,.4)}
+  .task img{width:14px;height:14px;flex:0 0 auto}
+  .task span{overflow:hidden;text-overflow:ellipsis}
+  #tray{display:flex;align-items:center;gap:8px;padding:0 10px;color:#fff;font-size:12px;
+    background:linear-gradient(#1b7fd6,#166bc2);border-left:1px solid #6b9df5}
+  #clock{min-width:58px;text-align:center}
+  #tray .trayicon{width:22px;height:22px;display:flex;align-items:center;justify-content:center;
+    background:#fff;border:1px solid #7fb0f0;border-radius:4px;padding:3px;box-shadow:inset 0 0 2px rgba(0,0,0,.2)}
+  #tray .trayicon img{width:100%;height:100%;object-fit:contain;display:block}
+
+  /* ---------- Start menu ---------- */
+  #startmenu{position:absolute;left:0;bottom:34px;width:240px;z-index:70;display:none;
+    background:#fff;border:1px solid #0a3d91;border-radius:8px 8px 0 0;overflow:hidden;
+    box-shadow:0 -4px 20px rgba(0,0,0,.4)}
+  #startmenu.open{display:block}
+  #startmenu .head{background:linear-gradient(#2b8bff,#0a62d8);color:#fff;
+    padding:10px 12px;font-weight:bold;font-size:14px;display:flex;align-items:center;gap:9px}
+  #startmenu .head .av{width:30px;height:30px;border-radius:4px;border:1px solid #fff;background:#fff}
+  #startmenu .items{padding:5px}
+  #startmenu .mitem{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:3px;cursor:pointer;font-size:13px}
+  #startmenu .mitem:hover{background:#2b6fe0;color:#fff}
+  #startmenu .mitem img{width:22px;height:22px}
+  #startmenu .sep{height:1px;background:#d7d7d7;margin:4px 6px}
+  #startmenu .foot{background:linear-gradient(#245edb,#1b48b8);padding:7px 10px;display:flex;justify-content:flex-end}
+  #startmenu .foot .mitem{color:#fff;padding:5px 9px}
+  #startmenu .foot .mitem:hover{background:rgba(255,255,255,.2)}
+
+  .hint{position:absolute;right:10px;bottom:42px;z-index:40;color:#fff;font-size:11px;
+    opacity:.8;text-shadow:0 1px 2px #003;pointer-events:none}
+
+  @media (max-width:640px){
+    #icons{grid-template-columns:repeat(2,76px)}
+    .icon{width:76px}
+    #topbar .mi{padding:3px 6px}
+    #topbar .brand{margin-right:6px;font-size:11px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+  /* ---------- scumner-style icons: art + shortcut badge ---------- */
+  .icon .iconart{position:relative;width:56px;height:56px;display:flex;align-items:center;justify-content:center}
+  .icon .glyph{width:52px;height:52px;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.45));image-rendering:auto}
+  .icon.logoicon .glyph{background:#fff;border-radius:7px;padding:5px;
+    border:1px solid rgba(0,0,0,.25);box-shadow:1px 2px 3px rgba(0,0,0,.4)}
+  .icon .shortcut{position:absolute;left:-2px;bottom:-1px;width:15px;height:15px;
+    background:#fff;border:1px solid #2a2a2a;
+    background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 12 C4 7 7 5 11 5 L11 3 L14 6.5 L11 10 L11 7 C8 7 6 8 6 12 Z' fill='none' stroke='%23000' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:center;background-size:13px}
+
+  /* ---------- mini browser frame (site preview) ---------- */
+  .bframe{margin:10px 0 4px;border:1px solid #6b7484;border-radius:5px 5px 4px 4px;overflow:hidden;
+    box-shadow:0 2px 6px rgba(0,0,0,.25);background:#fff}
+  .bframe .bbar{height:19px;display:flex;align-items:center;gap:5px;padding:0 8px;
+    background:linear-gradient(#edebe0,#d3d0c0);
+    border-bottom:1px solid #b7b2a0}
+  .bframe .bdot{width:8px;height:8px;border-radius:50%;background:#b7b2a0;flex:0 0 auto}
+  .bframe .burl{margin-left:6px;font-size:10.5px;color:#5a5648;background:#fff;
+    border:1px solid #c7c3b2;border-radius:9px;padding:0 8px;line-height:13px;height:13px}
+  .bframe img{display:block;width:100%;height:auto}
+  .bframe a{display:block;line-height:0}
+  .mapframe{margin:10px 0 6px;border:1px solid #6b7484;border-radius:5px;overflow:hidden;
+    box-shadow:0 2px 6px rgba(0,0,0,.2);height:260px;background:#e8eef3}
+  .mapframe iframe{width:100%;height:100%;border:0;display:block}
+
+  /* ---------- desktop sticky note ---------- */
+  #stickynote{position:absolute;z-index:15;left:210px;top:150px;width:150px;
+    background:#fdf07a;color:#3a3410;font-size:12px;line-height:1.35;
+    padding:14px 13px 15px;cursor:grab;
+    box-shadow:2px 4px 10px rgba(0,0,0,.35);
+    transform:rotate(-3deg);
+    font-family:"Comic Sans MS","Segoe Print",var(--font)}
+  #stickynote:active{cursor:grabbing}
+  #stickynote b{color:#1c1a06}
+  #stickynote .pin{position:absolute;top:-7px;left:50%;margin-left:-7px;width:14px;height:14px;
+    border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a8a,#d22 70%);
+    box-shadow:0 2px 3px rgba(0,0,0,.4)}
+  @media (max-width:640px){ #stickynote{left:auto;right:12px;top:120px} }
+
+  /* ---------- ventures own row (below sticky note) ---------- */
+  #ventrow{position:absolute;z-index:14;left:206px;top:264px;display:flex;gap:14px;align-items:flex-start}
+  #ventrow::before{content:"My ventures";position:absolute;left:4px;top:-17px;
+    color:#fff;font-size:11px;text-shadow:0 1px 2px #003;opacity:.9}
+  @media (max-width:640px){ #ventrow{left:12px;top:368px} }
+  #trashicon{position:absolute;right:14px;bottom:78px;z-index:14}
+  @media (max-width:640px){ #trashicon{right:6px;bottom:74px} }
+
+  /* ---------- boot / loading screen (scumner-style) ---------- */
+  #boot{position:fixed;inset:0;z-index:9999;background:#000a82;color:#e9ecff;
+    display:flex;flex-direction:column;font-family:"Press Start 2P",monospace;
+    transition:opacity .55s ease}
+  #boot.done{opacity:0;pointer-events:none}
+  #boot .boot-topbar{height:22px;flex:0 0 auto;display:flex;align-items:center;gap:8px;
+    padding:0 8px;background:linear-gradient(#f6f4ec,#dcd8c8);color:#222;
+    font:11px/22px var(--font);border-bottom:1px solid #9a927c}
+  #boot .boot-topbar .bt-ico{width:13px;height:13px;background:#fff url("favicon.svg") center/10px no-repeat;
+    border-radius:2px}
+  #boot .boot-main{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:26px;padding:20px;text-align:center}
+  #boot .boot-wordmark{display:flex;align-items:center;gap:16px;
+    font-size:clamp(20px,5vw,50px);letter-spacing:3px;color:#eef1ff;
+    text-shadow:3px 3px 0 #00064e}
+  #boot .boot-wordmark img{width:clamp(26px,5.5vw,56px);height:auto;
+    filter:brightness(0) invert(1) drop-shadow(2px 2px 0 #00064e)}
+  #boot .boot-welcome{font-size:clamp(9px,1.5vw,13px);line-height:1.9}
+  #boot .boot-game{position:relative;width:min(360px,80vw);height:48px}
+  #boot .boot-game .ground{position:absolute;left:0;right:0;bottom:6px;height:2px;
+    background:repeating-linear-gradient(90deg,#9aa4e8 0 10px,transparent 10px 18px);
+    animation:bootground .5s linear infinite}
+  #boot .boot-game .dino{position:absolute;left:44%;bottom:8px;line-height:0;
+    animation:bootjump 1.7s linear infinite}
+  #boot .boot-game .dino svg{display:block;height:40px;width:auto}
+  #boot .boot-game .dino img{display:block;height:44px;width:auto;filter:brightness(0) invert(1)}
+  #boot .boot-game .cactus{position:absolute;bottom:8px;left:100%;width:6px;height:20px;
+    background:#8ff0a4;border-radius:2px;animation:bootcactus 1.7s linear infinite}
+  #boot .boot-game .cactus::before,#boot .boot-game .cactus::after{content:"";position:absolute;
+    width:4px;height:9px;background:#8ff0a4;border-radius:2px;top:3px}
+  #boot .boot-game .cactus::before{left:-5px}
+  #boot .boot-game .cactus::after{right:-5px}
+  #boot .boot-bar{width:min(320px,76vw);height:20px;border:2px solid #cfd6ff;background:#00064e;padding:2px}
+  #boot .boot-bar-fill{height:100%;width:0;
+    background:repeating-linear-gradient(90deg,#9ef0b0 0 8px,#5fcf82 8px 12px)}
+  #boot .boot-loading{font-size:9px;letter-spacing:2px}
+  #boot .boot-copy{position:absolute;bottom:18px;left:0;right:0;text-align:center;
+    font-size:clamp(7px,1.2vw,11px);color:#aab2f0}
+  @keyframes bootbob{to{transform:translateY(-3px)}}
+  @keyframes bootground{to{background-position:-18px 0}}
+  @keyframes bootcactus{to{left:-14px}}
+  @keyframes bootjump{0%,38%{transform:translateY(0)}46%{transform:translateY(-24px)}52%{transform:translateY(-27px)}60%{transform:translateY(0)}100%{transform:translateY(0)}}
+</style>
+
+<style id="ubuntu">
+  /* ===== Ubuntu (aubergine / purple) variant — overrides XP luna ===== */
+  :root{ --font:"Ubuntu","Segoe UI",sans-serif; --link:#c7431a; }
+  body{ font-family:var(--font); background:#2c001e; }
+
+  /* aubergine purple desktop */
+  #desktop{ background:radial-gradient(130% 95% at 72% 10%,
+      #e8975f 0%, #cf6a72 20%, #a8457e 38%, #822571 56%, #4a1746 78%, #2c001e 100%) !important; }
+  .cloud{ display:none !important; }
+  .hint{ color:#f3e9ef; text-shadow:0 1px 2px rgba(0,0,0,.5); }
+
+  /* icons: white labels on purple, pushed below top panel */
+  #icons{ top:46px !important; }
+  .icon .label{ color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.6); }
+  .icon.sel{ background:rgba(233,84,32,.35); border-color:rgba(255,255,255,.4); }
+  .icon.sel .label{ background:#e95420; }
+  #ventrow::before{ color:#fff; }
+  #stickynote{ font-family:"Ubuntu",var(--font); }
+
+  /* top panel (XP taskbar repositioned to top, Unity-style) */
+  #taskbar{ top:0; bottom:auto; height:28px !important; border-top:0;
+    background:linear-gradient(#5a504c,#2c2622) !important; border-bottom:1px solid #1b1714; }
+  #startbtn{ border-radius:0 !important; background:transparent !important; color:#fff;
+    font-style:normal; font-size:0; text-shadow:none; padding:0 12px 0 8px;
+    border-right:1px solid rgba(255,255,255,.12); }
+  #startbtn:hover{ background:#e95420 !important; }
+  #startbtn .flag{ background:#fff; }
+  .task{ border-radius:3px !important; background:rgba(255,255,255,.08) !important;
+    border:1px solid rgba(255,255,255,.14); color:#fff; box-shadow:none; }
+  .task.active{ background:rgba(233,84,32,.92) !important; border-color:#e95420; }
+  #tray{ background:transparent !important; border-left:1px solid rgba(255,255,255,.12); color:#fff; }
+
+  /* start menu flips to the top */
+  #startmenu{ top:28px; bottom:auto; border-radius:0 0 8px 8px !important;
+    background:#3a322f; border:1px solid #1b1714;
+    box-shadow:0 8px 24px rgba(0,0,0,.5); }
+  #startmenu .head{ background:linear-gradient(#5a504c,#2c2622) !important; border-radius:0 !important; }
+  #startmenu .head .av{ border-radius:4px; }
+  #startmenu .items{ background:#3a322f; }
+  #startmenu .mitem{ color:#f3eee9; }
+  #startmenu .mitem:hover{ background:#e95420 !important; color:#fff; }
+  #startmenu .sep{ background:#55504c; }
+  #startmenu .foot{ background:#2c2622 !important; }
+  #startmenu .foot .mitem{ color:#f3eee9; }
+  #startmenu .foot .mitem:hover{ background:#e95420 !important; }
+
+  /* Ambiance windows: dark title bar, round controls on the LEFT, orange close */
+  .win{ border-radius:7px 7px 0 0 !important; border:1px solid #1b1714 !important;
+    background:#f6f5f4 !important; padding:0 !important;
+    box-shadow:0 16px 42px rgba(0,0,0,.5) !important; }
+  .win.max{ border-radius:0 !important; }
+  .titlebar{ height:30px !important; border-radius:6px 6px 0 0 !important; gap:8px; padding:0 10px;
+    background:linear-gradient(#55504c,#3b3633) !important; color:#fff; }
+  .win.inactive .titlebar{ background:linear-gradient(#6d6763,#524c48) !important; color:#d8d2cc; }
+  .titlebar .tico{ display:none !important; }
+  .titlebar .ttl{ order:5; text-align:center; font-weight:500; text-shadow:none; }
+  .tbtn{ width:16px; height:16px; border-radius:50% !important; border:0 !important;
+    font-size:0 !important; position:relative; background:#cdc7c1 !important; box-shadow:none; }
+  .tbtn.close{ order:1; background:#e95420 !important; }
+  .tbtn.min{ order:2; }
+  .tbtn.max{ order:3; }
+  .tbtn:hover{ filter:brightness(1.08); }
+  .tbtn.close::after{ content:"\2715"; color:#fff; }
+  .tbtn.min::after{ content:"\2013"; color:#5a5450; }
+  .tbtn.max::after{ content:"\25A1"; color:#5a5450; font-size:8px; }
+  .tbtn::after{ position:absolute; inset:0; line-height:16px; text-align:center; font-size:9px; }
+
+  .winbody{ margin:0 !important; border:0 !important; border-radius:0 0 6px 6px !important; background:#fff; }
+  .winbody h1,.winbody h2{ color:#2c001e; }
+  .winbody a,.biglink{ color:#c7431a; }
+  .pill{ background:#f3e2ea !important; color:#772169 !important; border:1px solid #d9b8ca !important; }
+  .pill.live{ background:#e7f6e8 !important; color:#277a2f !important; border-color:#b6e0ba !important; }
+  .pill.off{ background:#efecea !important; color:#777 !important; border-color:#d6d0cc !important; }
+  .entry .logo{ border-color:#e4dce4; }
+  .shell{ background:#2c001e; color:#f1a; color:#ffb48a; }
+
+  /* boot recoloured to aubergine + orange bar */
+  #boot{ background:#2c001e !important; }
+  #boot .boot-topbar{ background:linear-gradient(#5a504c,#2c2622) !important; color:#fff; border-bottom:1px solid #1b1714; }
+  #boot .boot-wordmark{ text-shadow:3px 3px 0 #120009 !important; }
+  #boot .boot-bar{ border-color:#e9a07f !important; background:#1a0012 !important; }
+  #boot .boot-bar-fill{ background:repeating-linear-gradient(90deg,#f1703f 0 8px,#e95420 8px 12px) !important; }
+  #boot .boot-game .cactus,#boot .boot-game .cactus::before,#boot .boot-game .cactus::after{ background:#e95420 !important; }
+  #boot .boot-copy{ color:#d7a9c0; }
+  #trashicon{ bottom:30px !important; }
+  #trashicon .label{ color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.6); }
+</style>
+</head>
+<body>
+<div id="desktop">
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+
+  <div id="icons"><!-- icons injected by JS --></div>
+
+  <div id="stickynote"><span class="pin"></span>Speculate, Unbrowse &amp; Babysittr are <b>my own ventures</b> — double-click to open them.</div>
+
+  <div id="ventrow"><!-- venture icons injected by JS --></div>
+
+  <div id="trashicon"><!-- recycle bin injected by JS --></div>
+
+  <div class="hint">Double-click an icon to open it.</div>
+
+  <div id="startmenu">
+    <div class="head"><span class="av" id="smav"></span><span>Lundy Pang</span></div>
+    <div class="items" id="smitems"></div>
+    <div class="foot"><span class="mitem" data-shutdown="1">⏻ Shut Down…</span></div>
+  </div>
+
+  <div id="taskbar">
+    <div id="startbtn"><span class="flag" id="startflag"><img src="favicon.svg" alt=""></span>start</div>
+    <div id="tasks"></div>
+    <div id="tray"><span id="clock">--:--</span></div>
+  </div>
+</div>
+
+<div id="boot">
+  <div class="boot-topbar"><span class="bt-ico"></span>Lundy Pang</div>
+  <div class="boot-main">
+    <div class="boot-wordmark"><span>LUNDY</span><img src="favicon.svg" alt=""><span>PANG</span></div>
+    <div class="boot-welcome">WELCOME TO LUNDYPGK.WORLD<br>Version 1.01</div>
+    <div class="boot-game">
+      <div class="ground"></div>
+      <div class="cactus"></div>
+      <div class="dino" id="bootdino"></div>
+    </div>
+    <div class="boot-bar"><div class="boot-bar-fill" id="bootfill"></div></div>
+    <div class="boot-loading">Loading<span id="bootdots"></span></div>
+    <div class="boot-copy">Copyright (c) LundyPGK.World, 1998. All Rights Reserved.</div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ---------------- Tiny SVG icon factory (data URIs, no external assets) ---------------- */
+function svg(inner, vb){ return "data:image/svg+xml;utf8," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(vb||"0 0 48 48")+'">'+inner+'</svg>'); }
+
+var I = {
+  user: svg('<rect x="7" y="6" width="34" height="34" rx="1.5" fill="#c9cdd6" stroke="#5c6472" stroke-width="1.4"/><rect x="11" y="10" width="26" height="26" fill="#2f6fd0"/><path d="M11 30c3-4 8-4 11 0z" fill="#eaf4ff" opacity=".95"/><circle cx="31" cy="16" r="3.2" fill="#eaf4ff"/><circle cx="27" cy="15" r="2.2" fill="#eaf4ff"/><rect x="22.8" y="10" width="2.4" height="26" fill="#eef4fb"/><rect x="11" y="21.8" width="26" height="2.4" fill="#eef4fb"/>'),
+  folder: svg('<path d="M5 12h14l4 5h20v22a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" fill="#f4c64b" stroke="#b78a16"/><path d="M5 17h38v22a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" fill="#ffd968" stroke="#b78a16"/>'),
+  briefcase: svg('<rect x="7" y="16" width="34" height="24" rx="3" fill="#8a5a2b" stroke="#5c3a16"/><rect x="18" y="11" width="12" height="7" rx="2" fill="none" stroke="#5c3a16" stroke-width="2"/><rect x="7" y="25" width="34" height="4" fill="#5c3a16"/><rect x="21" y="24" width="6" height="6" rx="1" fill="#ffd968"/>'),
+  mail: svg('<rect x="5" y="11" width="38" height="26" rx="2" fill="#fff" stroke="#1a56c0"/><path d="M5 13l19 14 19-14" fill="none" stroke="#1a56c0" stroke-width="2"/><path d="M5 11h38v3l-19 13L5 14z" fill="#9fc2ff"/>'),
+  star: svg('<path d="M24 7c-8 0-13 6-13 13 0 5 3 8 5 11 1 1 1 2 1 3h14c0-1 0-2 1-3 2-3 5-6 5-11 0-7-5-13-13-13z" fill="#ffd23f" stroke="#b78a16" stroke-width="1.3"/><rect x="19" y="35" width="10" height="3" rx="1" fill="#9aa7bd"/><rect x="20" y="39" width="8" height="3" rx="1" fill="#7c879a"/><path d="M24 13v13M18.5 19.5h11" stroke="#fff" stroke-width="1.5" opacity=".85"/>'),
+  globe: svg('<circle cx="24" cy="24" r="18" fill="#2fa84f" stroke="#176a2d"/><path d="M6 24h36M24 6v36M10 15c8 6 20 6 28 0M10 33c8-6 20-6 28 0" fill="none" stroke="#bff0c6"/>'),
+  paint: svg('<path d="M10 30c0-9 7-16 16-16s14 6 14 13c0 5-4 7-8 7-3 0-3 2-3 3 0 2-2 5-5 5-8 0-14-5-14-12z" fill="#ff7ad1" stroke="#b02b7e"/><circle cx="16" cy="26" r="2.4" fill="#e8431f"/><circle cx="22" cy="21" r="2.4" fill="#f4c64b"/><circle cx="30" cy="22" r="2.4" fill="#2b6fe0"/><circle cx="33" cy="29" r="2.4" fill="#2fa84f"/>'),
+  note: svg('<rect x="9" y="6" width="30" height="36" rx="2" fill="#fff" stroke="#1a56c0"/><rect x="14" y="13" width="20" height="2.6" fill="#8fb0e6"/><rect x="14" y="19" width="20" height="2.6" fill="#8fb0e6"/><rect x="14" y="25" width="20" height="2.6" fill="#8fb0e6"/><rect x="14" y="31" width="13" height="2.6" fill="#8fb0e6"/>'),
+  bin: svg('<path d="M12 16h24l-2 25a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2z" fill="#cfd6e2" stroke="#6b7484"/><rect x="10" y="11" width="28" height="5" rx="2" fill="#aeb7c6" stroke="#6b7484"/><path d="M20 21v17M24 21v17M28 21v17" stroke="#6b7484" stroke-width="2"/>'),
+  find: svg('<rect x="4" y="4" width="40" height="40" rx="11" fill="#ffffff" stroke="#d6efdd"/><circle cx="24" cy="24" r="15" fill="none" stroke="#39c15c" stroke-width="2" opacity=".3"/><circle cx="24" cy="24" r="10.5" fill="none" stroke="#39c15c" stroke-width="2" opacity=".5"/><circle cx="24" cy="24" r="6" fill="none" stroke="#39c15c" stroke-width="2" opacity=".78"/><circle cx="24" cy="24" r="4.5" fill="#1f9e45"/><circle cx="24" cy="24" r="1.9" fill="#fff"/>'),
+  flag: svg('<rect x="1" y="1" width="9" height="7" fill="#e8431f"/><rect x="11" y="1" width="9" height="7" fill="#2fa84f"/><rect x="1" y="9" width="9" height="7" fill="#2b6fe0"/><rect x="11" y="9" width="9" height="7" fill="#f4c64b"/>', "0 0 20 16")
+};
+
+/* ---------------- Content ---------------- */
+var APPS = {
+  about: { title:"Lundy's Room", icon:I.user, w:430, h:360, html:
+    '<h1>Lundy Pang <span class="pill">Builder · Singapore</span></h1>'+
+    '<p class="meta">BSc Business Analytics (Hons), National University of Singapore.</p>'+
+    '<p>I build infrastructure — and the consumer products on top. Agent infrastructure, on-chain markets, and the products people actually use on top of them.</p>'+
+    '<p>I ship fast and keep what works. I’d rather put a rough thing in front of real users and real markets than polish it in private. Small teams, close to the code, close to the money.</p>'+
+    '<h2>Double-click around</h2>'+
+    '<p class="meta">Ventures are the things I own. Experience is the day jobs that got me here. Connect opens the mailbox.</p>'
+  },
+  speculate: { title:"Speculate", icon:"logos/speculate.svg", w:490, h:470, html:
+    '<h1>Speculate <span class="pill live">\u25cf Live</span></h1>'+
+    '<p class="meta">On-chain prediction markets + graded-card gacha</p>'+
+    '<p>Speculate on real-world outcomes. Prediction markets at the core, plus a graded-card gacha \u2014 instant reveals, one-tap sell-back, settled on-chain.</p>'+
+    '<div class="bframe"><div class="bbar"><span class="bdot"></span><span class="bdot"></span><span class="bdot"></span><span class="burl">speculate.today</span></div>'+
+      '<a href="https://speculate.today" target="_blank" rel="noopener"><img src="shots/speculate.jpg" alt="speculate.today preview"></a></div>'+
+    '<a class="biglink" href="https://speculate.today" target="_blank" rel="noopener">speculate.today \u2197</a>'+
+    '<a class="biglink" href="https://x.com/speculate_today" target="_blank" rel="noopener">@speculate_today</a>'
+  },
+  unbrowse: { title:"Unbrowse", icon:"logos/unbrowse.svg", w:490, h:470, html:
+    '<h1>Unbrowse <span class="pill live">\u25cf Live</span></h1>'+
+    '<p class="meta">Agents that use the real web</p>'+
+    '<p>Lets AI agents use websites through the requests the site already sends \u2014 agents talk to a site the way it talks to itself. Faster, and it survives layout changes.</p>'+
+    '<div class="bframe"><div class="bbar"><span class="bdot"></span><span class="bdot"></span><span class="bdot"></span><span class="burl">unbrowse.ai</span></div>'+
+      '<a href="https://unbrowse.ai" target="_blank" rel="noopener"><img src="shots/unbrowse.jpg" alt="unbrowse.ai preview"></a></div>'+
+    '<a class="biglink" href="https://unbrowse.ai" target="_blank" rel="noopener">unbrowse.ai \u2197</a>'+
+    '<a class="biglink" href="https://x.com/unbrowse" target="_blank" rel="noopener">@unbrowse</a>'
+  },
+  babysittr: { title:"Babysittr", icon:"logos/babysittr.svg", w:490, h:470, html:
+    '<h1>Babysittr <span class="pill live">\u25cf Live</span></h1>'+
+    '<p class="meta">Give your AI access to any site</p>'+
+    '<p>Lets Claude, ChatGPT, Cursor and Grok use the websites you already log into \u2014 your passwords stay private on your own computer. Works even on sites that block AI or throw captchas.</p>'+
+    '<div class="bframe"><div class="bbar"><span class="bdot"></span><span class="bdot"></span><span class="bdot"></span><span class="burl">babysittr.app</span></div>'+
+      '<a href="https://babysittr.app" target="_blank" rel="noopener"><img src="shots/babysittr.jpg" alt="babysittr.app preview"></a></div>'+
+    '<a class="biglink" href="https://babysittr.app" target="_blank" rel="noopener">babysittr.app \u2197</a>'
+  },
+  trash: { title:"Recycle Bin", icon:I.bin, w:430, h:300, html:
+    '<h1>Recycle Bin</h1>'+
+    '<p class="meta">Wound-down projects live here.</p>'+
+    '<div class="entry"><span class="logo"><img src="logos/archive.svg" alt="Archive Labs logo"></span><div class="t">Archive Labs <span class="pill off">\u25cf Phased out</span></div>'+
+      '<div class="d">Sealed-collectibles RWA exchange</div>'+
+      '<p>A real-world-asset exchange for sealed collectibles. Wound down \u2014 the ideas live on in Speculate.</p></div>'
+  },
+  experience: { title:"Experience", icon:I.briefcase, w:510, h:520, html:
+    '<h1>Experience <span class="meta" style="font-weight:normal">\u2014 CV</span></h1>'+
+    '<a class="cvbtn" href="Lundy_Pang_CV.pdf" download="Lundy_Pang_CV.pdf">\u2193 Download CV (PDF)</a>'+
+    '<h2>Education</h2>'+
+    '<div class="entry"><span class="logo"><img src="logos/nus.png" alt="NUS logo"></span><div class="t">National University of Singapore</div>'+
+      '<div class="d">BSc Business Analytics (Hons) \u00b7 Singapore \u00b7 Aug 2019 \u2013 Jun 2023</div>'+
+      '<ul><li>Specialisations: Machine Learning, Data Analytics.</li></ul></div>'+
+    '<h2>Work</h2>'+
+    '<div class="entry"><span class="logo"><img src="logos/visa.svg" alt="Visa logo"></span><div class="t">Visa</div>'+
+      '<div class="d">Product Reliability Engineer \u00b7 Singapore \u00b7 Sep 2024 \u2013 Present</div>'+
+      '<ul><li>Operational support for Visa\u2019s main authorization server on the z/TPF framework \u2014 reliability and high availability in a mission-critical payments environment.</li>'+
+        '<li>Built a GenAI operations assistant (RAG) for context-aware runbook and incident support, plus automated operational workflows.</li>'+
+        '<li>Built C# observability tools for TPF system health with proactive alerting to catch anomalies before they escalate.</li></ul></div>'+
+    '<div class="entry"><span class="logo"><img src="logos/symrise.svg" alt="Symrise logo"></span><div class="t">Symrise APAC</div>'+
+      '<div class="d">Data Scientist, Fragrance Development \u00b7 Singapore \u00b7 May 2023 \u2013 Aug 2024</div>'+
+      '<ul><li>Data-driven fragrance formulation with the market-research team, using neuroscience studies of brainwave responses to refine scents.</li>'+
+        '<li>Owned parts of the end-to-end ML pipeline: extraction, cleaning, modelling and presenting results.</li>'+
+        '<li>Created formulations that outperformed a 15-year-old industry benchmark.</li></ul></div>'+
+    '<div class="entry"><span class="logo"><img src="logos/foodpanda.svg" alt="foodpanda logo"></span><div class="t">Food Panda</div>'+
+      '<div class="d">Data Analyst Intern \u00b7 Singapore \u00b7 Oct 2022 \u2013 Apr 2023</div>'+
+      '<ul><li>Built and optimised Apache Airflow DAGs running SQL for real-time processing and live reporting dashboards.</li>'+
+        '<li>Built a novel market-penetration framework with the Growth and Competitors teams to benchmark performance regionally.</li></ul></div>'+
+    '<div class="entry"><span class="logo"><img src="logos/truly.svg" alt="Truly Financial logo"></span><div class="t">Truly Financial</div>'+
+      '<div class="d">Data Analyst, Fintech &amp; Payments \u00b7 Toronto \u00b7 Aug 2021 \u2013 Jul 2022</div>'+
+      '<ul><li>Led customer analytics (HubSpot, Google Analytics, Data Studio) for behavioural and survey analysis.</li>'+
+        '<li>Cut account-registration time by 74% by turning analysis into business recommendations.</li>'+
+        '<li>Reworked KPIs across marketing, sales, finance and PM, contributing to a 16% lift in signups.</li></ul></div>'+
+    '<h2>Projects</h2>'+
+    '<div class="entry" style="padding-left:0"><div class="t">YOLO-Based Security Scenario Detection</div>'+
+      '<div class="d">Side project \u00b7 May 2023 \u2013 May 2024</div>'+
+      '<ul><li>Computer-vision system (YOLO) detecting intrusion, loitering and unauthorised access in real time.</li>'+
+        '<li>Built to cut manpower cost via automated monitoring; piloted with Kingston Security at Guoco Tower.</li></ul></div>'+
+    '<h2>Skills</h2>'+
+    '<p class="meta"><b>Technical:</b> Python (Pandas, NumPy, Matplotlib), Java, R, SQL, MongoDB, HTML/CSS, TypeScript, React, Flask, Node.js.<br>'+
+      '<b>Tools:</b> Excel, Power BI, Tableau, Google Analytics, AdWords, Data Studio, HubSpot, Figma, Canva.<br>'+
+      '<b>Also:</b> UI/UX, Certified Scrum Product Owner, Agile (Scrum), Market Analysis.</p>'
+  },
+  consulting: { title:"Consulting", icon:I.star, w:410, h:320, html:
+    '<h1>Available for consulting</h1>'+
+    '<p>I take a small number of engagements around AI workflows \u2014 and getting normal people, not just builders, actually onboarded onto this stuff.</p>'+
+    '<p>Less whitepaper, more: a rough working thing in front of real users fast, then iterate until it sticks.</p>'+
+    '<p>If you\u2019re building in this space \u2014 or want help getting everyday customers to adopt it \u2014 the fastest way in is the mailbox.</p>'+
+    '<a class="biglink" href="mailto:hi@lundypgk.com">hi@lundypgk.com</a>'
+  },
+  contact: { title:"Connect", icon:I.mail, w:380, h:270, html:
+    '<h1>Say hi</h1>'+
+    '<p>I read everything, and I reply fast when there’s something real to talk about.</p>'+
+    '<a class="biglink" href="mailto:hi@lundypgk.com">✉ hi@lundypgk.com</a><br>'+
+    '<a class="biglink" href="https://t.me/its0xmonday" target="_blank" rel="noopener">✈ Telegram @its0xmonday</a>'
+  },
+  links: { title:"Find me", icon:I.find, w:430, h:400, html:
+    '<h1>Find me <span class="meta" style="font-weight:normal">\u2014 Singapore</span></h1>'+
+    '<p class="meta">Based in Singapore \ud83c\uddf8\ud83c\uddec</p>'+
+    '<div class="mapframe"><iframe title="Map of Singapore" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=103.60%2C1.20%2C104.10%2C1.47&layer=mapnik&marker=1.3521%2C103.8198"></iframe></div>'+
+    '<a class="biglink" href="https://www.openstreetmap.org/?mlat=1.3521&mlon=103.8198#map=11/1.3521/103.8198" target="_blank" rel="noopener">Open full map \u2197</a>'
+  },
+  help: { title:"Help", icon:I.note, w:360, h:250, html:
+    '<h1>How this works</h1>'+
+    '<p>This is Lundy’s portfolio dressed as an old desktop.</p>'+
+    '<p class="meta">• Double-click (or tap) a desktop icon to open a window.<br>'+
+    '• Drag a window by its blue title bar.<br>'+
+    '• The × closes it; _ sends it to the taskbar.<br>'+
+    '• The <b>start</b> button has everything too.</p>'
+  }
+};
+
+/* Desktop icon order */
+var DESKTOP = ["about","experience","speculate","unbrowse","archive","consulting","contact","links"];
+var ICON_LABEL = {about:"Lundy's Room", experience:"Experience",
+  speculate:"Speculate", unbrowse:"Unbrowse", babysittr:"Babysittr",
+  consulting:"Consulting", contact:"Connect", links:"Find me", trash:"Recycle Bin"};
+var LOGOICON = {speculate:1, unbrowse:1, babysittr:1};
+
+/* Start-menu order */
+var STARTM = ["about","experience","speculate","unbrowse","babysittr","consulting","contact","links","trash","help"];
+
+/* ---------------- State ---------------- */
+var zTop = 20, open = {}, order = [];
+var desktopEl = document.getElementById("desktop");
+var iconsEl = document.getElementById("icons");
+var ventrowEl = document.getElementById("ventrow");
+var trashEl = document.getElementById("trashicon");
+var tasksEl = document.getElementById("tasks");
+var isTouch = matchMedia("(pointer:coarse)").matches;
+
+/* start button shows Lundy's favicon (set in HTML) */
+document.getElementById("smav").style.background = "#fff url('"+I.user+"') center/22px no-repeat";
+
+/* ---------------- Build desktop icons ---------------- */
+var MAINICONS = ["about","experience","consulting","contact","links"];
+var VENTUREICONS = ["speculate","unbrowse","babysittr"];
+function buildIcon(id, container){
+  var a = APPS[id];
+  var el = document.createElement("div");
+  el.className = "icon"; el.tabIndex = 0; el.dataset.app = id;
+  if(LOGOICON[id]) el.classList.add("logoicon");
+  el.innerHTML = '<span class="iconart"><img class="glyph" alt="" src="'+a.icon+'"><span class="shortcut"></span></span><span class="label">'+ICON_LABEL[id]+'</span>';
+  container.appendChild(el);
+}
+MAINICONS.forEach(function(id){ buildIcon(id, iconsEl); });
+VENTUREICONS.forEach(function(id){ buildIcon(id, ventrowEl); });
+if(trashEl) buildIcon("trash", trashEl);
+
+/* select + open handling (shared by the main grid and the ventures row) */
+function wireIcons(container){
+  container.addEventListener("click", function(e){
+    var ic = e.target.closest(".icon"); if(!ic) return;
+    document.querySelectorAll(".icon.sel").forEach(function(n){n.classList.remove("sel")});
+    ic.classList.add("sel");
+  });
+  container.addEventListener("dblclick", function(e){
+    var ic = e.target.closest(".icon"); if(!ic) return;
+    openApp(ic.dataset.app);
+  });
+  container.addEventListener("touchend", function(e){
+    var ic = e.target.closest(".icon"); if(!ic) return;
+    e.preventDefault();
+    document.querySelectorAll(".icon.sel").forEach(function(n){n.classList.remove("sel")});
+    ic.classList.add("sel");
+    openApp(ic.dataset.app);
+  }, {passive:false});
+  container.addEventListener("keydown", function(e){
+    var ic = e.target.closest(".icon"); if(!ic) return;
+    if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openApp(ic.dataset.app); }
+  });
+}
+wireIcons(iconsEl);
+wireIcons(ventrowEl);
+if(trashEl) wireIcons(trashEl);
+/* click empty desktop clears selection + closes start menu */
+desktopEl.addEventListener("mousedown", function(e){
+  if(e.target.id==="desktop" || e.target.classList.contains("cloud")){
+    document.querySelectorAll(".icon.sel").forEach(function(n){n.classList.remove("sel")});
+    closeStart();
+  }
+});
+
+/* (top bar removed) */
+
+/* ---------------- Windows ---------------- */
+function openApp(id){
+  closeStart();
+  var a = APPS[id]; if(!a) return;
+  if(open[id]){ restore(id); focusWin(id); return; }
+
+  var w = document.createElement("div");
+  w.className = "win"; w.dataset.app = id;
+  var vw = window.innerWidth, vh = window.innerHeight;
+  var ww = Math.min(a.w, vw-16), wh = Math.min(a.h, vh-80);
+  var n = order.length;
+  var left = Math.max(8, Math.min(vw-ww-8, 90 + n*26));
+  var top  = Math.max(32, Math.min(vh-wh-44, 48 + n*24));
+  if(isTouch || vw<640){ left = Math.max(6,(vw-ww)/2); top = 34; }
+  w.style.cssText += "left:"+left+"px;top:"+top+"px;width:"+ww+"px;height:"+wh+"px;";
+  w.innerHTML =
+    '<div class="titlebar"><img class="tico" alt="" src="'+a.icon+'">'+
+      '<span class="ttl">'+a.title+'</span>'+
+      '<span class="tbtn min" title="Minimize">_</span>'+
+      '<span class="tbtn max" title="Maximize">▢</span>'+
+      '<span class="tbtn close" title="Close">✕</span></div>'+
+    '<div class="winbody">'+a.html+'</div>';
+  desktopEl.appendChild(w);
+  open[id] = {el:w, min:false, max:false, rect:null};
+  order.push(id);
+
+  // controls
+  var tb = w.querySelector(".titlebar");
+  w.querySelector(".close").addEventListener("click", function(ev){ ev.stopPropagation(); closeApp(id); });
+  w.querySelector(".min").addEventListener("click", function(ev){ ev.stopPropagation(); minimize(id); });
+  w.querySelector(".max").addEventListener("click", function(ev){ ev.stopPropagation(); toggleMax(id); });
+  tb.addEventListener("dblclick", function(){ toggleMax(id); });
+  w.addEventListener("mousedown", function(){ focusWin(id); });
+  w.addEventListener("touchstart", function(){ focusWin(id); }, {passive:true});
+  makeDraggable(w, tb, id);
+
+  addTask(id);
+  focusWin(id);
+}
+
+function closeApp(id){
+  if(!open[id]) return;
+  open[id].el.remove(); delete open[id];
+  order = order.filter(function(x){return x!==id});
+  var t = tasksEl.querySelector('[data-task="'+id+'"]'); if(t) t.remove();
+  var top = order[order.length-1]; if(top) focusWin(top);
+}
+function minimize(id){
+  if(!open[id]) return;
+  open[id].min = true; open[id].el.style.display = "none";
+  markTasks();
+}
+function restore(id){
+  if(!open[id]) return;
+  open[id].min = false; open[id].el.style.display = "";
+}
+function toggleMax(id){
+  var o = open[id]; if(!o) return; var w = o.el;
+  if(!o.max){
+    o.rect = {l:w.style.left,t:w.style.top,w:w.style.width,h:w.style.height};
+    w.classList.add("max");
+    w.style.left="0"; w.style.top="26px"; w.style.width="100%";
+    w.style.height=(window.innerHeight-26-34)+"px";
+    o.max = true;
+  } else {
+    w.classList.remove("max");
+    if(o.rect){ w.style.left=o.rect.l; w.style.top=o.rect.t; w.style.width=o.rect.w; w.style.height=o.rect.h; }
+    o.max = false;
+  }
+}
+function focusWin(id){
+  if(!open[id]) return;
+  restore(id);
+  order = order.filter(function(x){return x!==id}); order.push(id);
+  Object.keys(open).forEach(function(k){ open[k].el.classList.add("inactive"); });
+  open[id].el.classList.remove("inactive");
+  open[id].el.style.zIndex = (++zTop);
+  markTasks();
+}
+
+/* dragging (mouse + touch) */
+function makeDraggable(w, handle, id){
+  var sx,sy,ox,oy,drag=false;
+  function down(cx,cy){
+    if(open[id] && open[id].max) return;
+    drag=true; sx=cx; sy=cy;
+    var r=w.getBoundingClientRect(); ox=r.left; oy=r.top;
+    document.body.style.cursor="move";
+  }
+  function move(cx,cy){
+    if(!drag) return;
+    var nx=ox+(cx-sx), ny=oy+(cy-sy);
+    nx=Math.max(-w.offsetWidth+60, Math.min(window.innerWidth-50, nx));
+    ny=Math.max(26, Math.min(window.innerHeight-40, ny));
+    w.style.left=nx+"px"; w.style.top=ny+"px";
+  }
+  function up(){ drag=false; document.body.style.cursor=""; }
+  handle.addEventListener("mousedown", function(e){ if(e.target.classList.contains("tbtn"))return; down(e.clientX,e.clientY); e.preventDefault(); });
+  window.addEventListener("mousemove", function(e){ move(e.clientX,e.clientY); });
+  window.addEventListener("mouseup", up);
+  handle.addEventListener("touchstart", function(e){ if(e.target.classList.contains("tbtn"))return; var t=e.touches[0]; down(t.clientX,t.clientY); }, {passive:true});
+  window.addEventListener("touchmove", function(e){ if(drag){ var t=e.touches[0]; move(t.clientX,t.clientY); e.preventDefault(); } }, {passive:false});
+  window.addEventListener("touchend", up);
+}
+
+/* ---------------- Taskbar ---------------- */
+function addTask(id){
+  var a=APPS[id];
+  var t=document.createElement("div");
+  t.className="task"; t.dataset.task=id;
+  t.innerHTML='<img alt="" src="'+a.icon+'"><span>'+a.title+'</span>';
+  t.addEventListener("click", function(){
+    var o=open[id]; if(!o) return;
+    if(o.min){ restore(id); focusWin(id); }
+    else if(order[order.length-1]===id && !o.min){ minimize(id); }
+    else { focusWin(id); }
+  });
+  tasksEl.appendChild(t);
+  markTasks();
+}
+function markTasks(){
+  var activeId = order.length ? order[order.length-1] : null;
+  if(open[activeId] && open[activeId].min) activeId = null;
+  tasksEl.querySelectorAll(".task").forEach(function(t){
+    t.classList.toggle("active", t.dataset.task===activeId);
+  });
+}
+
+/* ---------------- Start menu ---------------- */
+var sm = document.getElementById("startmenu"), smItems = document.getElementById("smitems");
+STARTM.forEach(function(id){
+  var a=APPS[id];
+  var it=document.createElement("div");
+  it.className="mitem";
+  it.innerHTML='<img alt="" src="'+a.icon+'"><span>'+a.title+'</span>';
+  it.addEventListener("click", function(){ openApp(id); });
+  smItems.appendChild(it);
+});
+var sepEl=document.createElement("div"); sepEl.className="sep"; smItems.appendChild(sepEl);
+(function(){
+  var it=document.createElement("div"); it.className="mitem";
+  it.innerHTML='<img alt="" src="'+I.globe+'"><span>Open lundypgk.com ↗</span>';
+  it.addEventListener("click", function(){ window.open("https://lundypgk.com","_blank","noopener"); closeStart(); });
+  smItems.appendChild(it);
+})();
+document.getElementById("startbtn").addEventListener("click", function(e){
+  e.stopPropagation(); sm.classList.toggle("open");
+});
+sm.addEventListener("click", function(e){
+  if(e.target.closest("[data-shutdown]")){
+    sm.innerHTML='<div class="head">Goodbye</div><div class="items" style="padding:20px;text-align:center">'+
+      '<p>It is now safe to turn off your portfolio.</p>'+
+      '<p class="meta"><a href="javascript:location.reload()">Restart</a></p></div>';
+  }
+});
+function closeStart(){ sm.classList.remove("open"); }
+document.addEventListener("mousedown", function(e){
+  if(!e.target.closest("#startmenu") && !e.target.closest("#startbtn")) closeStart();
+});
+
+/* ---------------- Clock ---------------- */
+function tick(){
+  var d=new Date();
+  var h=d.getHours(), m=d.getMinutes();
+  var ap=h>=12?"PM":"AM"; var hh=h%12; if(hh===0)hh=12;
+  document.getElementById("clock").textContent=hh+":"+(m<10?"0":"")+m+" "+ap;
+}
+tick(); setInterval(tick, 15000);
+
+/* open a friendly window on first load */
+window.addEventListener("load", function(){
+  setTimeout(function(){ openApp("about"); }, 350);
+});
+/* ---------------- Boot / loading screen ---------------- */
+(function(){
+  var boot = document.getElementById("boot");
+  if(!boot) return;
+  var DINO = [
+    "...............####",
+    "...............#.##",
+    "...............####",
+    "...............####",
+    "...............###.",
+    "...............###.",
+    "#..............####",
+    "##.............####",
+    "###...........#####",
+    "####.........######",
+    "#####.......#######",
+    "######.....########",
+    "###################",
+    "###################",
+    ".##################",
+    "..################.",
+    "...##..####...####.",
+    "...##..####...###..",
+    "...##.........##...",
+    "...#..........#...."
+  ];
+  function buildDino(bmp, px){
+    var out="";
+    for(var y=0;y<bmp.length;y++){
+      var row=bmp[y];
+      for(var x=0;x<row.length;x++){
+        if(row[x]==="#") out+='<rect x="'+(x*px)+'" y="'+(y*px)+'" width="'+px+'" height="'+px+'"/>';
+      }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="'+(bmp[0].length*px)+'" height="'+(bmp.length*px)+'" fill="#fff">'+out+'</svg>';
+  }
+  var dinoEl = document.getElementById("bootdino");
+  if(dinoEl) dinoEl.innerHTML = '<img src="logos/archive.svg" alt="">';
+
+  var fill = document.getElementById("bootfill");
+  var dots = document.getElementById("bootdots");
+  var t0 = Date.now(), DUR = 2600;
+  var di = setInterval(function(){ if(dots) dots.textContent = new Array((Math.floor((Date.now()-t0)/350)%4)+1).join("."); }, 180);
+  var pi = setInterval(function(){
+    var p = Math.min(1, (Date.now()-t0)/DUR);
+    if(fill) fill.style.width = (p*100)+"%";
+    if(p>=1) clearInterval(pi);
+  }, 30);
+  setTimeout(function(){
+    clearInterval(di);
+    boot.classList.add("done");
+    setTimeout(function(){ boot.style.display = "none"; }, 650);
+  }, 3100);
+})();
+
+/* draggable sticky note (mouse + touch) */
+(function(){
+  var note = document.getElementById("stickynote");
+  if(!note) return;
+  var dragging=false, sx=0, sy=0, ox=0, oy=0;
+  function start(x,y){ dragging=true; var r=note.getBoundingClientRect();
+    ox=r.left; oy=r.top; sx=x; sy=y; note.style.right="auto"; note.style.left=ox+"px"; note.style.top=oy+"px"; }
+  function move(x,y){ if(!dragging) return; note.style.left=(ox+x-sx)+"px"; note.style.top=(oy+y-sy)+"px"; }
+  function end(){ dragging=false; }
+  note.addEventListener("mousedown", function(e){ start(e.clientX,e.clientY); e.preventDefault(); });
+  window.addEventListener("mousemove", function(e){ move(e.clientX,e.clientY); });
+  window.addEventListener("mouseup", end);
+  note.addEventListener("touchstart", function(e){ var t=e.touches[0]; start(t.clientX,t.clientY); }, {passive:true});
+  window.addEventListener("touchmove", function(e){ if(dragging){ var t=e.touches[0]; move(t.clientX,t.clientY); e.preventDefault(); } }, {passive:false});
+  window.addEventListener("touchend", end);
+})();
+</script>
+</body>
+</html>
