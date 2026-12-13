@@ -109,6 +109,8 @@
     border:1px solid #b9c8ee;border-radius:10px;padding:1px 8px;margin-left:6px;vertical-align:1px}
   .pill.live{background:#e4f6e6;color:#1d6a28;border-color:#aedcb3}
   .pill.off{background:#f0f0f0;color:#666;border-color:#ccc}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .pills .pill{margin-left:0}
   .entry{position:relative;border-top:1px solid #e4e4e4;padding:12px 0 12px 62px}
   .entry:first-of-type{border-top:0}
   .entry .logo{position:absolute;left:0;top:12px;width:46px;height:46px;
@@ -434,9 +436,10 @@ var APPS = {
   about: { title:"Lundy's Room", icon:I.user, w:430, h:360, html:
     '<h1>Lundy Pang <span class="pill">Builder</span></h1>'+
     '<p class="meta">BSc Business Analytics (Hons), National University of Singapore.</p>'+
-    '<p class="meta">Industry: AI &amp; agent infrastructure, crypto &amp; prediction markets, consumer apps, fintech.</p>'+
     '<p>I build infrastructure and the consumer products on top. Agent infrastructure, on-chain markets, and the products people actually use on top of them.</p>'+
-    '<p>I ship fast and keep what works. I’d rather put a rough thing in front of real users and real markets than polish it in private. Small teams, close to the code, close to the money.</p>'
+    '<p>I ship fast and keep what works. I’d rather put a rough thing in front of real users and real markets than polish it in private. Small teams, close to the code, close to the money.</p>'+
+    '<h2>Industry</h2>'+
+    '<p class="pills"><span class="pill">AI &amp; agent infrastructure</span> <span class="pill">Crypto &amp; prediction markets</span> <span class="pill">Consumer apps</span> <span class="pill">Fintech</span></p>'
   },
   speculate: { title:"Speculate", icon:"logos/speculate.svg", w:490, h:470, html:
     '<h1>Speculate <span class="pill live">\u25cf Live</span></h1>'+
