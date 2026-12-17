@@ -110,6 +110,8 @@
   .pill.off{background:#f0f0f0;color:#666;border-color:#ccc}
   .award{display:inline-flex;align-items:center;gap:4px;font-size:11px;background:#fff7e6;color:#8a5a00;border:1px solid #f0d08a;border-radius:10px;padding:1px 7px 1px 5px;margin-left:6px;vertical-align:1px;line-height:16px}
   .award img{width:13px;height:13px;object-fit:contain;border-radius:2px;display:block}
+  .awardrow{margin:2px 0 10px}
+  .awardrow .award{margin-left:0}
   .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
   .pills .pill{margin-left:0}
   .entry{position:relative;border-top:1px solid #e4e4e4;padding:12px 0 12px 62px}
@@ -355,9 +357,10 @@ var APPS = {
     '<p class="pills"><span class="pill">AI &amp; agent infrastructure</span> <span class="pill">Crypto &amp; prediction markets</span> <span class="pill">Consumer apps</span> <span class="pill">Fintech &amp; payments</span> <span class="pill">Machine learning</span> <span class="pill">Big data</span></p>'
   },
   speculate: { title:"Speculate", icon:"logos/speculate.svg", w:490, h:470, html:
-    '<h1>Speculate <span class="pill live">\u25cf Live</span> <span class="award" title="Colosseum Crypto World\u2019s Fair \u2014 Hyperliquid track winner, Dec 2026"><img src="logos/colosseum.png" alt="Colosseum">Winner</span></h1>'+
+    '<h1>Speculate <span class="pill live">\u25cf Live</span></h1>'+
     '<p class="meta">On-chain prediction markets + graded-card gacha</p>'+
     '<p>Speculate on real-world outcomes. Prediction markets at the core, plus a graded-card gacha \u2014 instant reveals, one-tap sell-back, settled on-chain.</p>'+
+    '<p class="awardrow"><span class="award"><img src="logos/colosseum.png" alt="Colosseum">Colosseum Crypto World\u2019s Fair \u2014 Hyperliquid track winner</span></p>'+
     '<div class="bframe"><div class="bbar"><span class="bdot"></span><span class="bdot"></span><span class="bdot"></span><span class="burl">speculate.today</span></div>'+
       '<a href="https://speculate.today" target="_blank" rel="noopener"><img src="shots/speculate.jpg" alt="speculate.today preview"></a></div>'+
     '<a class="biglink" href="https://speculate.today" target="_blank" rel="noopener">speculate.today \u2197</a>'+
@@ -383,9 +386,10 @@ var APPS = {
   trash: { title:"Recycle Bin", icon:I.bin, w:430, h:300, html:
     '<h1>Recycle Bin</h1>'+
     '<p class="meta">Wound-down projects live here.</p>'+
-    '<div class="entry"><span class="logo"><img src="logos/archive.svg" alt="Archive Labs logo"></span><div class="t">Archive Labs <span class="pill off">\u25cf Phased out</span> <span class="award" title="BNB Chain hackathon winner"><img src="logos/bnb.svg" alt="BNB Chain">Winner</span></div>'+
+    '<div class="entry"><span class="logo"><img src="logos/archive.svg" alt="Archive Labs logo"></span><div class="t">Archive Labs <span class="pill off">\u25cf Phased out</span></div>'+
       '<div class="d">Sealed-collectibles RWA exchange \u00b7 BNB Chain</div>'+
-      '<p>A real-world-asset exchange for sealed collectibles, built on BNB Chain. Wound down \u2014 the ideas live on in Speculate.</p></div>'
+      '<p>A real-world-asset exchange for sealed collectibles, built on BNB Chain. Wound down \u2014 the ideas live on in Speculate.</p>'+
+      '<p class="awardrow"><span class="award"><img src="logos/bnb.svg" alt="BNB Chain">BNB Chain \u2014 Winner</span></p></div>'
   },
   experience: { title:"Experience", icon:I.briefcase, w:500, h:470, html:
     '<h1>Experience <span class="meta" style="font-weight:normal">\u2014 CV</span></h1>'+
